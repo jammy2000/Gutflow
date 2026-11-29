@@ -22,7 +22,7 @@ class CatalogTest(unittest.TestCase):
     def test_merged_programs(self):
         """11-21: 같은 조합은 하나로 — 면역·갱년기 / 피로·감기 / 활력·숙취 / 백옥·간 / 어지러움 / 장염"""
         names = [self.cat["programs"][k]["name"] for k in self.cat["order"]]
-        self.assertEqual(names, ["면역증강 · 갱년기", "피로회복 · 감기몸살", "활력 · 숙취회복",
+        self.assertEqual(names, ["마운자로 동행 수액", "면역증강 · 갱년기", "피로회복 · 감기몸살", "활력 · 숙취회복",
                                  "백옥 · 간기능개선", "어지러움 (혈류개선)", "장염"])
         self.assertIn("gut", self.cat["later"])          # 장면역강화: 디펩티벤 입고 뒤
         for old in ["meno", "cold", "hangover", "liver"]:  # 이미 시작한 옛 코스도 열림
@@ -36,9 +36,24 @@ class CatalogTest(unittest.TestCase):
                 key = json.dumps(t["bags"], sort_keys=True)
                 seen.setdefault(key, []).append((pk, tk))
         dups = [v for v in seen.values() if len(v) > 1 and len({p for p, _ in v}) > 1]
-        # 장염 플러스·프리미엄만 면역증강과 같음(장염은 원장님 가격·홍보영상이 따로 있어 남김)
+        # 겹쳐도 남기는 것: 장염(원장님 가격·홍보영상), 마운자로 동행(주 1회 주사와 같이 파는 상품)
         for v in dups:
-            self.assertIn("gi", [p for p, _ in v], v)
+            self.assertTrue({"gi", "glp1"} & {p for p, _ in v}, v)
+
+    def test_glp1_weekly_with_garlic_and_glutathione(self):
+        """11-29: 마운자로 주 1회 방문 + 영양수액(마늘 / 백옥)"""
+        p = self.cat["programs"]["glp1"]
+        self.assertTrue(all(o["per_week"] == 1 for o in p["course_options"]))
+        self.assertEqual([p["tiers"][t]["label"] for t in ["basic", "plus", "premium"]],
+                         ["마늘", "백옥", "백옥+마늘 프리미엄"])
+        self.assertIn("fursul", [k for k, _ in p["tiers"]["basic"]["bags"][0]["add"]])
+        self.assertIn("vichi", [k for k, _ in p["tiers"]["plus"]["bags"][0]["add"]])
+        self.assertIn("2.5mg", p["shot"]["choices"])
+        r = E.build_recipe("glp1", "plus", {"sbp": 120})
+        self.assertEqual(r["tier_name"], "백옥")
+        t = E.emr_text({"total": 4}, {"n": 1, "vitals": {"sbp": 120, "weight": "70.2", "glp1": "5mg"}}, r)
+        self.assertIn("마운자로 5mg 피하주사", t)
+        self.assertIn("BW 70.2kg", t)
 
     def bags(self, pk, tk):
         return self.cat["programs"][pk]["tiers"][tk]["bags"]

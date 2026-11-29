@@ -5,6 +5,7 @@
   기본 = N/S 100 + 삐콤 + 마그네슘, 프리미엄 = 써프라민 100 + 삐콤 + 마그네슘,
   여기에 비타민C·글루타치온·진코발을 붙인다. 라이넥은 아직 조합하지 않는다.
   11-20 추가: 라노빈(B12)·푸르설타민(마늘주사). 라노빈은 비타민C·글루타치온·써프라민과 떨어뜨린다.
+  11-29: 마운자로 주 1회 방문 때 같이 놓는 수액(마늘 / 백옥 / 프리미엄).
   11-21: 프리미엄은 써프라민 100을 단독 백으로 하나 더 주고, 약은 모두 N/S 100에.
          비치라이트가 있으면 비타민C는 따로. 같은 조합은 하나로 합쳐 6종.
 11-17: 「지금 웰빙내과에 있는 수액 자원」(EMR 수액 목록)으로 짠다.
@@ -341,6 +342,37 @@ PROGRAMS = {
         "aftercare": ["갑자기 일어나지 말고 천천히", "물 충분히",
                       "말이 어눌하거나 한쪽 힘이 빠지면 바로 119"],
     },
+    "glp1": {
+        "name": "마운자로 동행 수액", "short": "마운자로", "color": "#8A5CB8", "icon": "💉",
+        "for": "마운자로 주 1회 맞으러 올 때 같이 — 메스꺼움·처짐·식사량 줄어 생기는 영양 부족 관리",
+        "course_options": [{"total": 4, "per_week": 1, "label": "4주 4회 (주 1회)"},
+                           {"total": 8, "per_week": 1, "label": "8주 8회 (주 1회)"},
+                           {"total": 12, "per_week": 1, "label": "12주 12회 (주 1회)"}],
+        "tiers": {
+            "basic": dict(_t(30000, "마늘주사(B1) + 비타민B·마그네슘", bags_for(b1=True),
+                             "N/S 100 + 삐콤 + 마그네슘 + 푸르설타민"), label="마늘"),
+            "plus": dict(_t(35000, "백옥(글루타치온) + 비타민B·마그네슘", bags_for(gsh=1),
+                            "N/S 100 + 삐콤 + 마그네슘 + 비치라이트"), label="백옥"),
+            "premium": dict(_t(60000, "백옥 + 마늘 + 아미노산(근육 지키기)", bags_for(b1=True, gsh=1) + [SUP()],
+                               "N/S 백 + 써프라민 100 단독"), label="백옥+마늘 프리미엄"),
+        },
+        "ask_weight": True,
+        "shot": {"label": "마운자로 (피하주사)",
+                 "choices": ["2.5mg", "5mg", "7.5mg", "10mg", "12.5mg", "15mg"]},
+        "meds": ["마운자로 2.5mg", "마운자로 5mg", "마운자로 7.5mg", "마운자로 10mg", "구역 약", "변비 약"],
+        "oral": {
+            "with": [{"sup": "protein", "weeks": 12, "why": "식사량 줄 때 근육 지키기"},
+                     {"sup": "psyllium", "weeks": 12, "why": "변비 있을 때"},
+                     {"sup": "bcomplex", "weeks": 12, "why": "덜 먹는 동안 B군 보충"}],
+            "after": [{"sup": "protein", "weeks": 12, "why": "감량 뒤 근육 유지"},
+                      {"sup": "vitd", "weeks": 12, "why": "뼈·근육"}],
+        },
+        "score": {"key": "glp1", "label": "메스꺼움·처짐 (0~10)", "max": 10},
+        "followup_weeks": [0, 4, 8, 12],
+        "aftercare": ["단백질을 끼니마다 먼저 (손바닥 하나)", "물 하루 1.5L 이상, 조금씩 자주",
+                      "적게·천천히 먹고 기름진 음식 줄이기", "변비면 섬유·물 늘리기",
+                      "심한 복통·계속 토함·노란 눈은 바로 연락"],
+    },
     "gi": {
         "name": "장염", "short": "장염", "color": "#3B8C7A", "icon": "💧",
         "for": "설사·구토로 지치고 못 먹을 때",
@@ -406,7 +438,7 @@ PROGRAMS = {
 }
 
 # 합친 처방: 면역증강+갱년기 / 피로회복+감기몸살 / 활력+숙취회복 / 백옥+간기능개선
-PROGRAM_ORDER = ["immune", "fatigue", "vitality", "white", "dizzy", "gi"]
+PROGRAM_ORDER = ["glp1", "immune", "fatigue", "vitality", "white", "dizzy", "gi"]
 PROGRAMS_LATER = ["gut"]   # 재고 들어오면 PROGRAM_ORDER로 옮기기
 # 옛 이름(이미 시작한 코스용) → 합친 프로그램
 MERGED_FROM = {"meno": "immune", "cold": "fatigue", "hangover": "vitality", "liver": "white"}
@@ -431,6 +463,7 @@ SUPPLEMENTS = {
     "coq10": {"name": "코엔자임Q10", "dose": "100mg 하루 1번"},
     "gsh_oral": {"name": "글루타치온(설하·필름)", "dose": "하루 1번"},
     "collagen": {"name": "저분자 콜라겐", "dose": "하루 1포"},
+    "protein": {"name": "단백질 보충제(분말·음료)", "dose": "하루 20~30g, 식사 부족할 때"},
     "silymarin": {"name": "밀크씨슬(실리마린)", "dose": "하루 1~2번"},
 }
 

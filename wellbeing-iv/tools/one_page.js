@@ -45,13 +45,14 @@ const head = new TableRow({ tableHeader: true, children: ["처방", "기본 — 
 const rows = [head];
 cat.order.forEach((k, i) => {
   const p = cat.programs[k], tiers = p.tiers;
-  const basicKids = [P([t(`${won(tiers.basic.price)}원`, { bold: true, size: 19 }), t(`  ${tiers.basic.min}분`, { size: 14, color: GREY })]), ...bagLines(tiers.basic)];
-  if (tiers.plus) basicKids.push(P([t(`플러스 ${won(tiers.plus.price)}원`, { bold: true, size: 17 }), t(`  ${tiers.plus.min}분`, { size: 14, color: GREY })], { before: 30 }), ...bagLines(tiers.plus));
+  const lab = (T, def) => T.label ? `${T.label} ` : def;
+  const basicKids = [P([t(`${lab(tiers.basic, "")}${won(tiers.basic.price)}원`, { bold: true, size: 19 }), t(`  ${tiers.basic.min}분`, { size: 14, color: GREY })]), ...bagLines(tiers.basic)];
+  if (tiers.plus) basicKids.push(P([t(`${lab(tiers.plus, "플러스 ")}${won(tiers.plus.price)}원`, { bold: true, size: 17 }), t(`  ${tiers.plus.min}분`, { size: 14, color: GREY })], { before: 30 }), ...bagLines(tiers.plus));
   rows.push(new TableRow({ cantSplit: true, children: [
     cell([P([t(`${p.icon} ${p.name}`, { bold: true, size: 19 })])], W[0]),
     cell(basicKids, W[1], { bg: TIER_BG.basic }),
-    cell([P([t(`${won(tiers.premium.price)}원`, { bold: true, size: 19 }), t(`  ${tiers.premium.min}분`, { size: 14, color: GREY })]), ...bagLines(tiers.premium)], W[2], { bg: TIER_BG.premium }),
-    cell(p.course_options.map(o => P([t(o.label, { size: 16 })])), W[3]),
+    cell([P([t(`${lab(tiers.premium, "")}${won(tiers.premium.price)}원`, { bold: true, size: 19 }), t(`  ${tiers.premium.min}분`, { size: 14, color: GREY })]), ...bagLines(tiers.premium)], W[2], { bg: TIER_BG.premium }),
+    cell(p.course_options.map(o => P([t(o.label.replace(/ \(주 [12]회\)/, ""), { size: 16 })])).concat(p.shot ? [P([t("주 1회 " + p.shot.label.split(" ")[0] + " 같이", { size: 14, color: GREY })])] : []), W[3]),
   ] }));
 });
 
@@ -103,7 +104,7 @@ const children = [
                t(`     기본 = N/S 100 + 삐콤헥사 1A + 마시주 5mL(0.5g) + 처방별 약  ·  프리미엄 = 기본 + 써프라민 100 단독 한 백  ·  라이넥은 아직 조합 안 함`, { size: 15, color: GREY })] }),
   P([t("①②③ = 따로 타서 번호 순서대로 연결 (앞 백 끝나면 식염수 흘리고 다음 백)  ·  값은 1회(장염만 원장님 확정가, 나머지 제안가)  ·  회차권 10% 할인", { size: 14, color: GREY })], { after: 60 }),
   layout,
-  P([t("원내 수액 재고 기준 · 2026.11.21 · 처방 검토용 — 실제 조제·투여는 원장님 처방에 따름", { size: 13, color: GREY })], { before: 40, align: AlignmentType.RIGHT }),
+  P([t("원내 수액 재고 기준 · 2026.11.29 · 처방 검토용 — 실제 조제·투여는 원장님 처방에 따름", { size: 13, color: GREY })], { before: 40, align: AlignmentType.RIGHT }),
 ];
 
 const doc = new Document({

@@ -45,7 +45,7 @@ const children = [];
 // ── 제목 ──
 children.push(new Paragraph({ children: [t(`웰빙내과 맞춤 영양수액 ${cat.order.length}종 구성표`, { size: 36, bold: true, color: GREEN })], spacing: { after: 120 },
   border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: GREEN, space: 4 } } }));
-children.push(P("2026년 11월 21일 · 원내 수액 재고(EMR 수액 목록)로 당장 시행할 수 있게 짠 구성입니다. 같은 조합은 하나로 합쳤습니다."));
+children.push(P("2026년 11월 29일 · 원내 수액 재고(EMR 수액 목록)로 당장 시행할 수 있게 짠 구성입니다. 같은 조합은 하나로 합쳤습니다."));
 children.push(P([t("기본 ", { bold: true }), t("= N/S 100mL 한 백에 삐콤헥사 1A + 마시주 5mL(0.5g) + 처방별 추가 약")]));
 children.push(P([t("프리미엄 ", { bold: true }), t("= 기본과 같은 N/S 백 + 써프라민 100mL 단독 한 백")]));
 children.push(P("추가 약: 피로·면역 계열 메리트씨(비타민C), 백옥·간·숙취 비치라이트(글루타치온), 피로·활력 푸르설타민(마늘주사), 어지러움 라노빈(B12)·진코발(은행잎). 라이넥은 아직 조합하지 않습니다."));
@@ -93,7 +93,7 @@ cat.order.forEach((k, i) => {
         ] }));
       });
     });
-    children.push(P([t(`${TN[tk]}  ${won(T.price)}`, { bold: true, size: 19 }), t(`   총 ${T.volume_ml}mL · 약 ${T.min}분 · ${T.point}`, { size: 16, color: GREY })], { before: 100, after: 40, keepNext: true }));
+    children.push(P([t(`${T.label || TN[tk]}  ${won(T.price)}`, { bold: true, size: 19 }), t(`   총 ${T.volume_ml}mL · 약 ${T.min}분 · ${T.point}`, { size: 16, color: GREY })], { before: 100, after: 40, keepNext: true }));
     children.push(table(w2, rows));
   });
   const op = p.oral_plan, orals = [...op.with.map(r => ["수액과 함께", r]), ...op.after.map(r => ["수액 뒤 유지", r])];
@@ -145,7 +145,7 @@ const doc = new Document({
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } },
     headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [t("웰빙내과 | 맞춤 영양수액 구성표", { size: 15, color: GREY })] })] }) },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
-      t("원내 수액 재고 기준 · 2026.11.21 · ", { size: 15, color: GREY }),
+      t("원내 수액 재고 기준 · 2026.11.29 · ", { size: 15, color: GREY }),
       new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 15, color: GREY })] })] }) },
     children,
   }],

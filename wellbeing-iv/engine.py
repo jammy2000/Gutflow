@@ -286,7 +286,7 @@ def build_recipe(program_key, tier, vitals=None, checks=None, catalog=None, weig
     return {
         "conflicts": conflicts, "mix_notes": mix_notes, "rules_today": rule_ids,
         "program": program_key, "program_name": prog["name"], "tier": tier,
-        "tier_name": C.TIER_NAME[tier], "price": t.get("price"),
+        "tier_name": t.get("label") or C.TIER_NAME.get(tier, tier), "price": t.get("price"),
         "bags": bags, "removed": removed, "warns": warns, "stops": stops,
         "notices": notices, "minutes": minutes, "volume_ml": int(total_ml),
     }
@@ -439,8 +439,12 @@ def emr_text(course, session, recipe):
         vt.append("HR %s" % v["hr"])
     if v.get("temp"):
         vt.append("BT %s" % v["temp"])
+    if v.get("weight"):
+        vt.append("BW %skg" % v["weight"])
     if vt:
         lines.append(" ".join(vt))
+    if v.get("glp1"):
+        lines.append("마운자로 %s 피하주사" % v["glp1"])
     for b in recipe["bags"]:
         if b.get("removed"):
             continue
