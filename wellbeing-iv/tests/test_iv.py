@@ -55,17 +55,19 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual(ks[0], ["bcx", "masi", "fursul"])     # 써프라민+삐콤+마시+마늘
             self.assertEqual(ks[1], ["thioctic"])                  # 신데렐라 단독
             self.assertIn("1·3주차", r["rotation_name"])
-        r, ks, bases = keys(1)
-        self.assertEqual((bases[-1], ks[-1]), ("SHOT", ["vitd_inj"]))   # 1회차만 비타민D 근육주사
+        r, ks, bases = keys(1)                                       # 1회차만: 라노빈 측관 + 비타민D 근육
+        self.assertEqual(bases[2:], ["PUSH", "SHOT"])
+        self.assertEqual(ks[2:], [["lanovin"], ["vitd_inj"]])
         r, ks, bases = keys(3)
-        self.assertNotIn("SHOT", bases)
+        self.assertEqual(bases, ["SUP100", "NS100"])
         for n in [2, 4]:
             r, ks, bases = keys(n)
-            self.assertEqual(bases, ["SUP100", "NS100", "NS100"])  # 근육주사 없음
-            self.assertEqual(ks[0], ["bcx", "masi"])
-            self.assertEqual(ks[1], ["vichi"])
-            self.assertEqual(ks[2], ["lanovin"])                   # 라노빈은 N/S 100 따로
+            self.assertEqual(bases, ["SUP100", "NS100"])           # 2백, 근육주사 없음
+            self.assertEqual(ks, [["bcx", "masi"], ["vichi"]])
             self.assertIn("2·4주차", r["rotation_name"])
+        t1 = E.emr_text({"total": 4}, {"n": 1, "vitals": {"sbp": 120}}, keys(1)[0])
+        self.assertIn("정맥 측관: 라노빈 1A", t1)
+        self.assertIn("피하/근육: 비타민D 주사 1A", t1)
         self.assertIn("2.5mg", p["shot"]["choices"])
         sups = [r["sup"] for r in E.oral_plan("glp1")["with"]]
         for k in ["protein", "creatine", "probiotic"]:
@@ -131,7 +133,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertNotIn("laennec", self.all_keys(pk, tk), (pk, tk))
 
     def test_only_clinic_stock(self):
-        stock = {"NS100", "SUP100", "SHOT", "meritc", "masi", "bcx", "lanovin", "fursul", "jinko", "vichi", "thioctic", "vitd_inj",
+        stock = {"NS100", "SUP100", "SHOT", "PUSH", "meritc", "masi", "bcx", "lanovin", "fursul", "jinko", "vichi", "thioctic", "vitd_inj",
                  "dipeptiven", "laennec"}
         self.assertEqual(set(C.ING), stock)
         self.assertNotIn("hisi", C.ING)

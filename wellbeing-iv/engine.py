@@ -507,7 +507,8 @@ def emr_text(course, session, recipe):
         names = [("%s %g%s" % (r["name"], r["qty"], r["unit"])) for r in b["items"] if not r["removed"]]
         if b.get("shot"):
             if names:
-                lines.append("피하/근육: " + ", ".join(names))
+                route = "정맥 측관" if b.get("base") == "PUSH" else "피하/근육"
+                lines.append(route + ": " + ", ".join(names))
             continue
         head = ("%d) " % b["order"]) if len(recipe["bags"]) > 1 else ""
         lines.append(head + b["base_name"] + (" + " + " + ".join(names) if names else ""))
