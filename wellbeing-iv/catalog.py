@@ -69,6 +69,11 @@ ING = {
                  "flags": ["ala"], "groups": ["ala"], "carriers": ["NS100"],
                  "mix": "N/S 100에 단독 · 빛 가리기(호일) · 12분 이상 · 바로 앞에서 N/S로 라인 씻기",
                  "notice": "신데렐라(알파리포산): 당뇨약(인슐린·설폰요소제) 쓰면 저혈당 주의"},
+    "vitd_inj": {"name": "비타민D 주사", "unit": "A",
+                 "generic": "콜레칼시페롤 20만 IU/1mL (유성, 근육주사 전용) — 제품 확인 필요",
+                 "flags": ["vitd"], "groups": ["vitd_oil"], "carriers": ["SHOT"],
+                 "mix": "수액에 섞지 않음 · 엉덩이 근육주사 · 보통 3개월에 1번",
+                 "notice": "비타민D 주사: 3개월 동안 고용량 비타민D 추가 복용은 하지 않기"},
     "laennec": {"name": "라이넥", "unit": "A", "generic": "자하거가수분해물(태반) 2mL",
                 "flags": ["placenta"], "groups": ["placenta"], "stock_note": "입고 예정",
                 "mix": "피하·근육 주사 (허가 용법)",
@@ -77,7 +82,7 @@ ING = {
 
 FLAG_LABEL = {
     "mg": "마그네슘", "vitc_high": "고용량 비타민C", "gsh": "글루타치온", "ginkgo": "진코발",
-    "placenta": "태반(라이넥)", "b1": "푸르설타민(마늘주사)", "ala": "치옥트산(신데렐라)", "aa": "아미노산(써프라민)", "dipep": "디펩티벤", "sulfite": "아황산 든 약",
+    "placenta": "태반(라이넥)", "b1": "푸르설타민(마늘주사)", "ala": "치옥트산(신데렐라)", "vitd": "비타민D 주사", "aa": "아미노산(써프라민)", "dipep": "디펩티벤", "sulfite": "아황산 든 약",
 }
 
 # ───────────────────────── 같이 섞으면 안 되는 조합 ─────────────────────────
@@ -149,7 +154,8 @@ CHECKS = [
      "warn": "써프라민·삐콤헥사(아황산 함유) 뺌 — 원장님 확인"},
     {"key": "renal", "label": "콩팥 기능 저하·투석", "remove": ["mg", "vitc_high", "dipep", "aa"],
      "warn": "원장님 확인"},
-    {"key": "g6pd", "label": "G6PD 결핍·콩팥돌·통풍", "remove": ["vitc_high"]},
+    {"key": "g6pd", "label": "G6PD 결핍·콩팥돌·통풍", "remove": ["vitc_high", "vitd"]},
+    {"key": "hca", "label": "고칼슘혈증·3개월 안 비타민D 주사", "remove": ["vitd"]},
     {"key": "liver", "label": "심한 간질환(간경변 등)", "remove": ["dipep"], "warn": "원장님 확인"},
     {"key": "anticoag", "label": "항응고·항혈소판제·수술 예정", "remove": ["ginkgo"]},
     {"key": "heart", "label": "심부전·심한 부종", "warn": "백 수 줄이기", "slow": True},
@@ -361,10 +367,11 @@ PROGRAMS = {
                            {"total": 8, "per_week": 1, "label": "8주 8회 (주 1회)"}],
         # 11-29 부원장님: 매주 써프라민 + 삐콤 + 마시주(섞어서), 백은 최소로
         #   MJ1 1·3주: 써프라민 백에 마늘까지, 신데렐라는 N/S 100 단독(차광)
-        #   MJ2 2·4주: 글루타치온은 N/S 100 따로, 라노빈은 근육주사(글루타치온·써프라민과 섞지 않음)
+        #   MJ2 2·4주: 글루타치온 N/S 100, 라노빈 N/S 100 각각 따로(B12는 글루타치온·써프라민과 섞지 않음)
+        #   근육주사는 최소로 — 시작(1회차)에 비타민D 주사 1번만
         "tiers": {
             "basic": {
-                "label": "4주 순환", "price": 60000, "point": "매주 써프라민+삐콤+마그네슘, 홀수 주 마늘·신데렐라 · 짝수 주 글루타치온·B12",
+                "label": "4주 순환", "price": 60000, "point": "매주 써프라민+삐콤+마그네슘, 홀수 주 마늘·신데렐라 · 짝수 주 글루타치온·B12, 시작 때 비타민D",
                 "from": "써프라민 100 + 삐콤 + 마시주 (매주)",
                 "rotation": [
                     {"name": "MJ1 1·3주차 — 대사 (마늘 + 신데렐라)",
@@ -373,8 +380,11 @@ PROGRAMS = {
                     {"name": "MJ2 2·4주차 — 항산화 (글루타치온 + B12)",
                      "bags": [_bag("SUP100", ("bcx", 1), ("masi", MG)),
                               _bag("NS100", ("vichi", 1)),
-                              _bag("SHOT", ("lanovin", 1))]},
+                              _bag("NS100", ("lanovin", 1))]},
                 ],
+                # 1회차만 더함: 비타민D 주사(유성, 근육주사 전용 → 수액에 섞지 않음)
+                "first_bags": [_bag("SHOT", ("vitd_inj", 1))],
+                "first_name": "1회차만: 비타민D 근육주사",
             },
         },
         "ask_weight": True,

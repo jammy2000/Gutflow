@@ -51,16 +51,20 @@ class CatalogTest(unittest.TestCase):
             return r, [[i["key"] for i in b["items"]] for b in r["bags"]], [b["base"] for b in r["bags"]]
         for n in [1, 3]:
             r, ks, bases = keys(n)
-            self.assertEqual(bases, ["SUP100", "NS100"])          # 2백
+            self.assertEqual(bases[:2], ["SUP100", "NS100"])
             self.assertEqual(ks[0], ["bcx", "masi", "fursul"])     # 써프라민+삐콤+마시+마늘
             self.assertEqual(ks[1], ["thioctic"])                  # 신데렐라 단독
             self.assertIn("1·3주차", r["rotation_name"])
+        r, ks, bases = keys(1)
+        self.assertEqual((bases[-1], ks[-1]), ("SHOT", ["vitd_inj"]))   # 1회차만 비타민D 근육주사
+        r, ks, bases = keys(3)
+        self.assertNotIn("SHOT", bases)
         for n in [2, 4]:
             r, ks, bases = keys(n)
-            self.assertEqual(bases, ["SUP100", "NS100", "SHOT"])   # 2백 + 근육주사
+            self.assertEqual(bases, ["SUP100", "NS100", "NS100"])  # 근육주사 없음
             self.assertEqual(ks[0], ["bcx", "masi"])
             self.assertEqual(ks[1], ["vichi"])
-            self.assertEqual(ks[2], ["lanovin"])                   # 라노빈 근육주사
+            self.assertEqual(ks[2], ["lanovin"])                   # 라노빈은 N/S 100 따로
             self.assertIn("2·4주차", r["rotation_name"])
         self.assertIn("2.5mg", p["shot"]["choices"])
         sups = [r["sup"] for r in E.oral_plan("glp1")["with"]]
@@ -127,7 +131,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertNotIn("laennec", self.all_keys(pk, tk), (pk, tk))
 
     def test_only_clinic_stock(self):
-        stock = {"NS100", "SUP100", "SHOT", "meritc", "masi", "bcx", "lanovin", "fursul", "jinko", "vichi", "thioctic",
+        stock = {"NS100", "SUP100", "SHOT", "meritc", "masi", "bcx", "lanovin", "fursul", "jinko", "vichi", "thioctic", "vitd_inj",
                  "dipeptiven", "laennec"}
         self.assertEqual(set(C.ING), stock)
         self.assertNotIn("hisi", C.ING)

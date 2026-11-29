@@ -160,15 +160,21 @@ def tier_bags(t, n=None):
     rot = t.get("rotation")
     if rot:
         r = rot[((n or 1) - 1) % len(rot)]
-        return r["bags"], r.get("name")
-    return t["bags"], None
+        bags, name = list(r["bags"]), r.get("name")
+    else:
+        bags, name = list(t["bags"]), None
+    if (n or 1) == 1 and t.get("first_bags"):      # 1회차만 더하는 것(예: 비타민D 주사)
+        bags += t["first_bags"]
+        name = (name + " + " if name else "") + t.get("first_name", "1회차 추가")
+    return bags, name
 
 
 def all_bag_sets(t):
     """등급의 모든 조제(순환이면 순환마다) — 검사용"""
-    if t.get("rotation"):
-        return [r["bags"] for r in t["rotation"]]
-    return [t["bags"]]
+    sets = [r["bags"] for r in t["rotation"]] if t.get("rotation") else [t["bags"]]
+    if t.get("first_bags"):
+        sets.append(sets[0] + t["first_bags"])
+    return sets
 
 
 def check_catalog(catalog):

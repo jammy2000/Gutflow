@@ -104,6 +104,7 @@ cat.order.forEach((k, i) => {
     });
     children.push(table(w2, rows));
     });
+    if (T.first_name) children.push(P([t("＋ " + T.first_name + " (수액에 섞지 않음, 보통 3개월에 1번)", { bold: true, size: 17, color: RED })], { before: 60 }));
   });
   const op = p.oral_plan, orals = [...op.with.map(r => ["수액과 함께", r]), ...op.after.map(r => ["수액 뒤 유지", r])];
   if (orals.length) children.push(P([t("경구 이어가기: ", { bold: true, size: 16 }), t(orals.map(([ph, r]) => `${r.name} ${r.weeks}주(${ph})`).join(" · "), { size: 16 })], { before: 60 }));

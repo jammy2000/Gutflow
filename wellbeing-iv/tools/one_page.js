@@ -57,7 +57,7 @@ cat.order.forEach((k, i) => {
       P([t(`🔁 ${r.name}`, { bold: true, size: 16, color: GREEN }), t(`  ${r.min}분`, { size: 14, color: GREY })]), ...bagLinesOf(r.bags)];
     rows.push(new TableRow({ cantSplit: true, children: [
       cell([P([t(`${p.icon} ${p.name}`, { bold: true, size: 19 })])], W[0]),
-      cell(side(R[0], true), W[1], { bg: TIER_BG.basic }),
+      cell(side(R[0], true).concat(tiers.basic.first_name ? [P([t("＋ " + tiers.basic.first_name, { bold: true, size: 15, color: RED })], { before: 30 })] : []), W[1], { bg: TIER_BG.basic }),
       cell(side(R[1], false), W[2], { bg: TIER_BG.basic }),
       cell(p.course_options.map(o => P([t(o.label.replace(/ \(주 [12]회\)/, ""), { size: 16 })])).concat(p.shot ? [P([t("주 1회 " + p.shot.label.split(" ")[0] + " 같이", { size: 14, color: GREY })])] : []), W[3]),
     ] }));
@@ -75,10 +75,11 @@ cat.order.forEach((k, i) => {
 
 // 아래 두 칸: 섞기 규칙 | 맞기 전 확인
 const used = new Set();
-cat.order.forEach(k => Object.values(cat.programs[k].tiers).forEach(T => T.bags.forEach(b => {
+const allBags = T => [...(T.rotation ? T.rotation.flatMap(r => r.bags) : T.bags), ...(T.first_bags || [])];
+cat.order.forEach(k => Object.values(cat.programs[k].tiers).forEach(T => allBags(T).forEach(b => {
   (ING[b.base].groups || []).forEach(g => used.add(g)); b.add.forEach(([key]) => (ING[key].groups || []).forEach(g => used.add(g))); })));
 const usedFlags = new Set();
-cat.order.forEach(k => Object.values(cat.programs[k].tiers).forEach(T => T.bags.forEach(b => {
+cat.order.forEach(k => Object.values(cat.programs[k].tiers).forEach(T => allBags(T).forEach(b => {
   (ING[b.base].flags || []).forEach(f => usedFlags.add(f)); b.add.forEach(([key]) => (ING[key].flags || []).forEach(f => usedFlags.add(f))); })));
 const relevant = r => used.has(r.a) && (r.b === "*" || used.has(r.b));
 const bagRules = cat.incompat.filter(r => r.level === "bag" && relevant(r));

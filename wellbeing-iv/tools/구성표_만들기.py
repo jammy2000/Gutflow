@@ -21,7 +21,7 @@ for k in cat["order"]:
         if T.get("rotation"):   # 회차마다 바뀌는 조제(마운자로 4주 순환)
             T["rot_info"] = []
             for i, rot in enumerate(T["rotation"]):
-                rr = E.build_recipe(k, t, {"sbp": 120}, [], cat, n=i + 1)
+                rr = E.build_recipe(k, t, {"sbp": 120}, [], cat, n=i + 1 + len(T["rotation"]))  # 1회차 추가분 빼고
                 T["rot_info"].append({"name": rot["name"], "bags": rot["bags"], "volume_ml": rr["volume_ml"],
                                       "min": rr["minutes"], "bag_min": [b["minutes"] for b in rr["bags"]]})
     p["oral_plan"] = E.oral_plan(k, cat)
