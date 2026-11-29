@@ -362,9 +362,12 @@ PROGRAMS = {
         "meds": ["마운자로 2.5mg", "마운자로 5mg", "마운자로 7.5mg", "마운자로 10mg", "구역 약", "변비 약"],
         "oral": {
             "with": [{"sup": "protein", "weeks": 12, "why": "식사량 줄 때 근육 지키기"},
+                     {"sup": "creatine", "weeks": 12, "why": "근력운동과 함께 근육 지키기"},
+                     {"sup": "probiotic", "weeks": 12, "why": "메스꺼움·변비 등 장 불편"},
                      {"sup": "psyllium", "weeks": 12, "why": "변비 있을 때"},
                      {"sup": "bcomplex", "weeks": 12, "why": "덜 먹는 동안 B군 보충"}],
             "after": [{"sup": "protein", "weeks": 12, "why": "감량 뒤 근육 유지"},
+                      {"sup": "creatine", "weeks": 12, "why": "감량 뒤 근육 유지"},
                       {"sup": "vitd", "weeks": 12, "why": "뼈·근육"}],
         },
         "score": {"key": "glp1", "label": "메스꺼움·처짐 (0~10)", "max": 10},
@@ -463,7 +466,9 @@ SUPPLEMENTS = {
     "coq10": {"name": "코엔자임Q10", "dose": "100mg 하루 1번"},
     "gsh_oral": {"name": "글루타치온(설하·필름)", "dose": "하루 1번"},
     "collagen": {"name": "저분자 콜라겐", "dose": "하루 1포"},
-    "protein": {"name": "단백질 보충제(분말·음료)", "dose": "하루 20~30g, 식사 부족할 때"},
+    "protein": {"name": "단백질 보충제(분말·음료)", "dose": "1회 단백질 20~30g, 하루 1~2번 (식사 부족할 때)"},
+    "creatine": {"name": "크레아틴(모노하이드레이트)", "dose": "하루 3~5g, 물 충분히 (근력운동과 함께)",
+                 "note": "콩팥병이면 쓰지 않음 · 먹는 동안 혈청 크레아티닌이 조금 오를 수 있음(검사 해석 주의)"},
     "silymarin": {"name": "밀크씨슬(실리마린)", "dose": "하루 1~2번"},
 }
 

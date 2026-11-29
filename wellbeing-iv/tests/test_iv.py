@@ -49,6 +49,9 @@ class CatalogTest(unittest.TestCase):
         self.assertIn("fursul", [k for k, _ in p["tiers"]["basic"]["bags"][0]["add"]])
         self.assertIn("vichi", [k for k, _ in p["tiers"]["plus"]["bags"][0]["add"]])
         self.assertIn("2.5mg", p["shot"]["choices"])
+        sups = [r["sup"] for r in E.oral_plan("glp1")["with"]]
+        for k in ["protein", "creatine", "probiotic"]:          # 11-29: 원내 판매 보충제
+            self.assertIn(k, sups)
         r = E.build_recipe("glp1", "plus", {"sbp": 120})
         self.assertEqual(r["tier_name"], "백옥")
         t = E.emr_text({"total": 4}, {"n": 1, "vitals": {"sbp": 120, "weight": "70.2", "glp1": "5mg"}}, r)

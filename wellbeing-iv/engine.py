@@ -324,7 +324,8 @@ def oral_plan(program_key, catalog=None, subtype=None, focus=None):
             out.append({"sup": r["sup"], "name": s.get("name", r["sup"]),
                         "dose": r.get("dose") or s.get("dose", ""),
                         "weeks": r.get("weeks", 4), "why": r.get("why", ""),
-                        "price": s.get("price"), "days_per_pack": s.get("days_per_pack", 30)})
+                        "price": s.get("price"), "days_per_pack": s.get("days_per_pack", 30),
+                        "note": s.get("note", "")})
         return out
     withc = list(oral.get("with", []))
     after = list(oral.get("after", []))
