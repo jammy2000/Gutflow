@@ -155,18 +155,35 @@ def mix_conflicts(bags, catalog):
     return conflicts, notes, sorted(used)
 
 
+def tier_bags(t, n=None):
+    """회차마다 조제가 바뀌는 등급(rotation)이면 n회차의 백. (bags, 이름)"""
+    rot = t.get("rotation")
+    if rot:
+        r = rot[((n or 1) - 1) % len(rot)]
+        return r["bags"], r.get("name")
+    return t["bags"], None
+
+
+def all_bag_sets(t):
+    """등급의 모든 조제(순환이면 순환마다) — 검사용"""
+    if t.get("rotation"):
+        return [r["bags"] for r in t["rotation"]]
+    return [t["bags"]]
+
+
 def check_catalog(catalog):
     """모든 프로그램·등급의 처음 조제가 금지 조합을 피했는지 (설정 화면·시험용)."""
     out = []
     for pk, p in catalog["programs"].items():
         for tk, t in p["tiers"].items():
-            conf, _, _ = mix_conflicts(t["bags"], catalog)
-            for c in conf:
-                out.append(dict(c, program=pk, tier=tk))
+            for bags in all_bag_sets(t):
+                conf, _, _ = mix_conflicts(bags, catalog)
+                for c in conf:
+                    out.append(dict(c, program=pk, tier=tk))
     return out
 
 
-def build_recipe(program_key, tier, vitals=None, checks=None, catalog=None, weight=None):
+def build_recipe(program_key, tier, vitals=None, checks=None, catalog=None, weight=None, n=None):
     """프로그램·등급·오늘 확인 결과로 섞을 목록을 만든다.
 
     돌려주는 값:
@@ -204,7 +221,8 @@ def build_recipe(program_key, tier, vitals=None, checks=None, catalog=None, weig
     bags, removed, notices = [], [], []
     seen_notice = set()
     total_ml = 0
-    for bi, bag in enumerate(t["bags"]):
+    src_bags, rot_name = tier_bags(t, n)
+    for bi, bag in enumerate(src_bags):
         base = bag["base"]
         base_note = ""
         if swap_dw and ing[base].get("dextrose"):
@@ -272,7 +290,7 @@ def build_recipe(program_key, tier, vitals=None, checks=None, catalog=None, weig
                 warns.append("%s 오늘 %dmL — 몸무게 %gkg 기준 하루 한도 %dmL 넘음" % (
                     ing[k]["name"], ml, w, lim))
 
-    minutes = t.get("min", 30)
+    minutes = t.get("min", 30) if not t.get("rotation") else sum(b["minutes"] for b in bags)
     if slow:
         minutes = int(round(minutes * 1.5))
         warns.append("천천히(시간 1.5배) 주입")
@@ -285,6 +303,7 @@ def build_recipe(program_key, tier, vitals=None, checks=None, catalog=None, weig
 
     return {
         "conflicts": conflicts, "mix_notes": mix_notes, "rules_today": rule_ids,
+        "rotation_name": rot_name, "n": n,
         "program": program_key, "program_name": prog["name"], "tier": tier,
         "tier_name": t.get("label") or C.TIER_NAME.get(tier, tier), "price": t.get("price"),
         "bags": bags, "removed": removed, "warns": warns, "stops": stops,
@@ -432,6 +451,8 @@ def emr_text(course, session, recipe):
     lines = []
     lines.append("[수액] %s %s %s/%s회" % (
         recipe["program_name"], recipe["tier_name"], session.get("n", "?"), course.get("total", "?")))
+    if recipe.get("rotation_name"):
+        lines.append(recipe["rotation_name"])
     v = session.get("vitals") or {}
     vt = []
     if v.get("sbp"):

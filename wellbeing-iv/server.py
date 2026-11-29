@@ -241,7 +241,8 @@ class App:
     def preview(self, b):
         cat = self.db.catalog()
         r = E.build_recipe(b.get("program"), b.get("tier") or "basic", b.get("vitals") or {},
-                           b.get("checks") or [], cat, weight=(b.get("vitals") or {}).get("weight"))
+                           b.get("checks") or [], cat, weight=(b.get("vitals") or {}).get("weight"),
+                           n=int(b.get("n") or 1))
         minutes = int(b.get("minutes") or r["minutes"])
         r["drip"] = E.drip(r["volume_ml"], minutes, int(b.get("gtt_set") or 20))
         r["minutes_used"] = minutes
@@ -254,7 +255,8 @@ class App:
             raise ValueError("이미 %d회 모두 맞았습니다" % co["total"])
         cat = self.db.catalog()
         tier = b.get("tier") or co["tier"]
-        r = E.build_recipe(co["program"], tier, b.get("vitals") or {}, b.get("checks") or [], cat)
+        r = E.build_recipe(co["program"], tier, b.get("vitals") or {}, b.get("checks") or [], cat,
+                           n=co["done"] + 1)
         if r["stops"] and not b.get("doctor_ok"):
             raise ValueError("원장님 확인이 필요합니다: " + " / ".join(r["stops"]))
         minutes = int(b.get("minutes") or r["minutes"])

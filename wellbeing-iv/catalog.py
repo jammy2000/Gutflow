@@ -65,6 +65,10 @@ ING = {
                    "min_carrier_ratio": 5, "max_ml_per_kg": 2.5,
                    "mix": "아미노산 수액(써프라민)에만 1:5 이상 · 다른 약 넣지 않기 · 섞은 뒤 바로",
                    "notice": "디펩티벤: 천천히"},
+    "thioctic": {"name": "치옥트산", "unit": "A", "generic": "알파리포산(신데렐라) — 제품·용량 확인 필요",
+                 "flags": ["ala"], "groups": ["ala"], "carriers": ["NS100"],
+                 "mix": "N/S 100에 단독 · 빛 가리기(호일) · 12분 이상 · 바로 앞에서 N/S로 라인 씻기",
+                 "notice": "신데렐라(알파리포산): 당뇨약(인슐린·설폰요소제) 쓰면 저혈당 주의"},
     "laennec": {"name": "라이넥", "unit": "A", "generic": "자하거가수분해물(태반) 2mL",
                 "flags": ["placenta"], "groups": ["placenta"], "stock_note": "입고 예정",
                 "mix": "피하·근육 주사 (허가 용법)",
@@ -73,7 +77,7 @@ ING = {
 
 FLAG_LABEL = {
     "mg": "마그네슘", "vitc_high": "고용량 비타민C", "gsh": "글루타치온", "ginkgo": "진코발",
-    "placenta": "태반(라이넥)", "b1": "푸르설타민(마늘주사)", "aa": "아미노산(써프라민)", "dipep": "디펩티벤", "sulfite": "아황산 든 약",
+    "placenta": "태반(라이넥)", "b1": "푸르설타민(마늘주사)", "ala": "치옥트산(신데렐라)", "aa": "아미노산(써프라민)", "dipep": "디펩티벤", "sulfite": "아황산 든 약",
 }
 
 # ───────────────────────── 같이 섞으면 안 되는 조합 ─────────────────────────
@@ -106,6 +110,10 @@ INCOMPAT = [
      "title": "진코발 × 다른 모든 약",
      "why": "희석·배합 자료가 없는 식물 추출 주사(에탄올·소르비톨 함유).",
      "do": "N/S에 진코발만 · 앞뒤로 식염수 흘리기", "src": "진코발 허가사항(배합 정보 없음)"},
+    {"id": "ala_any", "a": "ala", "b": "*", "level": "bag",
+     "title": "치옥트산(신데렐라) × 다른 모든 약",
+     "why": "허가사항: 포도당·링거액, SH기(글루타치온·써프라민의 시스테인)나 이황화결합(마늘주사)과 반응하는 약과 섞지 않는다.",
+     "do": "N/S 100에 단독 · 앞 백이 끝나면 라인 씻고 연결", "src": "치옥타시드 허가사항"},
     {"id": "gsh_vitc", "a": "gsh", "b": "vitc", "level": "bag",
      "title": "비치라이트(글루타치온) × 메리트씨(비타민C)",
      "why": "원내 규칙(11-21 부원장님) — 같이 섞지 않는다.",
@@ -145,7 +153,8 @@ CHECKS = [
     {"key": "liver", "label": "심한 간질환(간경변 등)", "remove": ["dipep"], "warn": "원장님 확인"},
     {"key": "anticoag", "label": "항응고·항혈소판제·수술 예정", "remove": ["ginkgo"]},
     {"key": "heart", "label": "심부전·심한 부종", "warn": "백 수 줄이기", "slow": True},
-    {"key": "dm", "label": "당뇨", "warn": "비타민C 뒤 10시간 손끝 혈당이 높게 나옴 → 정맥혈·병원 기계로 확인"},
+    {"key": "dm", "label": "당뇨",
+     "warn": "비타민C 뒤 10시간 손끝 혈당이 높게 나옴 → 정맥혈·병원 기계로 확인 · 치옥트산은 인슐린·설폰요소제와 저혈당 주의"},
     {"key": "mgx", "label": "방실차단·근무력증·디곡신", "remove": ["mg"]},
     {"key": "b1x", "label": "마늘주사 뒤 불편·쇼크 경험", "remove": ["b1"]},
     {"key": "donate", "label": "1년 안 헌혈 계획", "remove": ["placenta"]},
@@ -346,15 +355,22 @@ PROGRAMS = {
         "name": "마운자로 동행 수액", "short": "마운자로", "color": "#8A5CB8", "icon": "💉",
         "for": "마운자로 주 1회 맞으러 올 때 같이 — 메스꺼움·처짐·식사량 줄어 생기는 영양 부족 관리",
         "course_options": [{"total": 4, "per_week": 1, "label": "4주 4회 (주 1회)"},
-                           {"total": 8, "per_week": 1, "label": "8주 8회 (주 1회)"},
-                           {"total": 12, "per_week": 1, "label": "12주 12회 (주 1회)"}],
+                           {"total": 8, "per_week": 1, "label": "8주 8회 (주 1회)"}],
+        # 11-29 부원장님: 매주 써프라민 + 삐콤(섞어서),
+        #   1·3주차 마늘 / 신데렐라(대사 조효소), 2·4주차 글루타치온 + 마그네슘 + 라노빈
+        #   신데렐라는 단독 백, 라노빈은 글루타치온과 같은 백 금지 → 각각 따로 백
         "tiers": {
-            "basic": dict(_t(30000, "마늘주사(B1) + 비타민B·마그네슘", bags_for(b1=True),
-                             "N/S 100 + 삐콤 + 마그네슘 + 푸르설타민"), label="마늘"),
-            "plus": dict(_t(35000, "백옥(글루타치온) + 비타민B·마그네슘", bags_for(gsh=1),
-                            "N/S 100 + 삐콤 + 마그네슘 + 비치라이트"), label="백옥"),
-            "premium": dict(_t(60000, "백옥 + 마늘 + 아미노산(근육 지키기)", bags_for(b1=True, gsh=1) + [SUP()],
-                               "N/S 백 + 써프라민 100 단독"), label="백옥+마늘 프리미엄"),
+            "basic": {
+                "label": "4주 순환", "price": 60000, "point": "매주 아미노산+B군, 홀수 주 대사 조효소 · 짝수 주 항산화",
+                "from": "써프라민 100 + 삐콤 (매주)",
+                "rotation": [
+                    {"name": "1·3주차 — 대사 조효소 (마늘 + 신데렐라)",
+                     "bags": [_bag("SUP100", ("bcx", 1)), _bag("NS100", ("fursul", 1)), _bag("NS100", ("thioctic", 1))]},
+                    {"name": "2·4주차 — 항산화 (글루타치온 + 마그네슘 + B12)",
+                     "bags": [_bag("SUP100", ("bcx", 1)), _bag("NS100", ("vichi", 1), ("masi", MG)),
+                              _bag("NS100", ("lanovin", 1))]},
+                ],
+            },
         },
         "ask_weight": True,
         "shot": {"label": "마운자로 (피하주사)",
@@ -439,6 +455,13 @@ PROGRAMS = {
                       "피 섞인 변·체중 감소·밤에 깨는 설사는 바로 연락"],
     },
 }
+
+# 회차마다 바뀌는 등급: 첫 순환을 bags로 두고(화면·설정 호환), 시간은 가장 긴 순환 기준
+for _p in PROGRAMS.values():
+    for _t2 in _p["tiers"].values():
+        if _t2.get("rotation"):
+            _t2.setdefault("bags", _t2["rotation"][0]["bags"])
+            _t2["min"] = max(sum(bag_minutes(b) for b in r["bags"]) for r in _t2["rotation"])
 
 # 합친 처방: 면역증강+갱년기 / 피로회복+감기몸살 / 활력+숙취회복 / 백옥+간기능개선
 PROGRAM_ORDER = ["glp1", "immune", "fatigue", "vitality", "white", "dizzy", "gi"]

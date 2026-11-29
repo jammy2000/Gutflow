@@ -36,8 +36,12 @@ function bagText(b) {
   const adds = b.add.map(([k, q]) => `${ING[k].name} ${qty(k, q)}`);
   return [base, ...adds].join(" + ");
 }
+function bagsSummary(bags) {
+  return bags.map((b, i) => (bags.length > 1 ? `${i + 1}백) ` : "") + bagText(b)).join("  /  ");
+}
 function tierSummary(T) {
-  return T.bags.map((b, i) => (T.bags.length > 1 ? `${i + 1}백) ` : "") + bagText(b)).join("  /  ");
+  if (T.rotation) return T.rotation.map(r => `[${r.name}] ${bagsSummary(r.bags)}`).join("   ");
+  return bagsSummary(T.bags);
 }
 const tiersOf = p => cat.tiers.filter(x => p.tiers[x]);
 
@@ -64,7 +68,8 @@ cat.order.forEach((k, i) => {
     cell([P([t(p.name, { bold: true })], { after: 0 }), P([t(p.for, { size: 15, color: GREY })], { after: 0 })], w1[1]),
     cell([P([t(won(b.price), { bold: true })], { after: 0 }), P([t(tierSummary(b), { size: 16 })], { after: 0 }),
           ...(p.tiers.plus ? [P([t("플러스 " + won(p.tiers.plus.price), { bold: true, size: 16 })], { after: 0 }), P([t(tierSummary(p.tiers.plus), { size: 16 })], { after: 0 })] : [])], w1[2], { bg: "F2F5FB" }),
-    cell([P([t(won(pr.price), { bold: true })], { after: 0 }), P([t(tierSummary(pr), { size: 16 })], { after: 0 })], w1[3], { bg: "FCF0F6" }),
+    cell(pr ? [P([t(won(pr.price), { bold: true })], { after: 0 }), P([t(tierSummary(pr), { size: 16 })], { after: 0 })]
+            : [P([t("— (한 가지 순환 프로그램)", { size: 16, color: GREY })], { after: 0 })], w1[3], { bg: "FCF0F6" }),
     cell(p.course_options.map(o => o.label).join(" / "), w1[4], { size: 16 }),
   ] }));
 });
@@ -79,13 +84,17 @@ cat.order.forEach((k, i) => {
   children.push(H2(`${String(i + 1).padStart(2, "0")}  ${p.name}`, `${p.course_options.map(o => o.label).join(" / ")}  |  ${p.for}`));
   tiersOf(p).forEach(tk => {
     const T = p.tiers[tk];
+    const sets = T.rot_info || [{ name: null, bags: T.bags, bag_min: T.bag_min, volume_ml: T.volume_ml, min: T.min }];
+    children.push(P([t(`${T.label || TN[tk]}  ${won(T.price)}`, { bold: true, size: 19 }), t(`   ${T.rot_info ? "회차마다 바뀜" : `총 ${T.volume_ml}mL · 약 ${T.min}분`} · ${T.point}`, { size: 16, color: GREY })], { before: 100, after: 40, keepNext: true }));
+    sets.forEach(S => {
+    if (S.name) children.push(P([t(`🔁 ${S.name}`, { bold: true, size: 17, color: GREEN }), t(`   총 ${S.volume_ml}mL · 약 ${S.min}분`, { size: 15, color: GREY })], { before: 60, after: 30, keepNext: true }));
     const rows = [headRow(["백", "약제 / 주사액", "양", "성분·규격", "섞을 때"], w2)];
-    T.bags.forEach((b, bi) => {
+    S.bags.forEach((b, bi) => {
       const items = [[b.base, null], ...b.add];
       items.forEach(([key, q], ii) => {
         const ig = ING[key];
         rows.push(new TableRow({ children: [
-          cell(ii === 0 ? (T.bags.length > 1 ? `${bi + 1}백 · ${T.bag_min[bi]}분↑` : `${T.bag_min[bi]}분↑`) : "", w2[0], { bg: ii === 0 ? "E8F3EF" : undefined, bold: ii === 0, size: 16 }),
+          cell(ii === 0 ? (S.bags.length > 1 ? `${bi + 1}백 · ${S.bag_min[bi]}분↑` : `${S.bag_min[bi]}분↑`) : "", w2[0], { bg: ii === 0 ? "E8F3EF" : undefined, bold: ii === 0, size: 16 }),
           cell(ig.name, w2[1], { bold: ii === 0 }),
           cell(q == null ? "바탕액" : qty(key, q), w2[2]),
           cell(ig.generic || "", w2[3], { size: 16 }),
@@ -93,8 +102,8 @@ cat.order.forEach((k, i) => {
         ] }));
       });
     });
-    children.push(P([t(`${T.label || TN[tk]}  ${won(T.price)}`, { bold: true, size: 19 }), t(`   총 ${T.volume_ml}mL · 약 ${T.min}분 · ${T.point}`, { size: 16, color: GREY })], { before: 100, after: 40, keepNext: true }));
     children.push(table(w2, rows));
+    });
   });
   const op = p.oral_plan, orals = [...op.with.map(r => ["수액과 함께", r]), ...op.after.map(r => ["수액 뒤 유지", r])];
   if (orals.length) children.push(P([t("경구 이어가기: ", { bold: true, size: 16 }), t(orals.map(([ph, r]) => `${r.name} ${r.weeks}주(${ph})`).join(" · "), { size: 16 })], { before: 60 }));

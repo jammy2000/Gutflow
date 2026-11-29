@@ -31,6 +31,10 @@ const qty = (k, q) => (ING[k].unit === "mL" ? `${q}mL` : `${q}${ING[k].unit}`);
 const NUM = ["①", "②", "③", "④"];
 
 function bagLines(T) {
+  return bagLinesOf(T.bags);
+}
+function bagLinesOf(bags) {
+  const T = { bags };
   return T.bags.map((b, i) => {
     const base = ING[b.base].name.replace("mL", "");
     const adds = b.add.map(([k, q]) => `${ING[k].name} ${qty(k, q)}`).join(" + ");
@@ -46,6 +50,19 @@ const rows = [head];
 cat.order.forEach((k, i) => {
   const p = cat.programs[k], tiers = p.tiers;
   const lab = (T, def) => T.label ? `${T.label} ` : def;
+  if (tiers.basic.rot_info) {   // 마운자로 4주 순환: 왼쪽 칸 1·3주차, 오른쪽 칸 2·4주차
+    const R = tiers.basic.rot_info;
+    const side = (r, first) => [
+      ...(first ? [P([t(`${lab(tiers.basic, "")}${won(tiers.basic.price)}원 (매주)`, { bold: true, size: 19 })])] : [P([t(" ", { size: 19 })])]),
+      P([t(`🔁 ${r.name}`, { bold: true, size: 16, color: GREEN }), t(`  ${r.min}분`, { size: 14, color: GREY })]), ...bagLinesOf(r.bags)];
+    rows.push(new TableRow({ cantSplit: true, children: [
+      cell([P([t(`${p.icon} ${p.name}`, { bold: true, size: 19 })])], W[0]),
+      cell(side(R[0], true), W[1], { bg: TIER_BG.basic }),
+      cell(side(R[1], false), W[2], { bg: TIER_BG.basic }),
+      cell(p.course_options.map(o => P([t(o.label.replace(/ \(주 [12]회\)/, ""), { size: 16 })])).concat(p.shot ? [P([t("주 1회 " + p.shot.label.split(" ")[0] + " 같이", { size: 14, color: GREY })])] : []), W[3]),
+    ] }));
+    return;
+  }
   const basicKids = [P([t(`${lab(tiers.basic, "")}${won(tiers.basic.price)}원`, { bold: true, size: 19 }), t(`  ${tiers.basic.min}분`, { size: 14, color: GREY })]), ...bagLines(tiers.basic)];
   if (tiers.plus) basicKids.push(P([t(`${lab(tiers.plus, "플러스 ")}${won(tiers.plus.price)}원`, { bold: true, size: 17 }), t(`  ${tiers.plus.min}분`, { size: 14, color: GREY })], { before: 30 }), ...bagLines(tiers.plus));
   rows.push(new TableRow({ cantSplit: true, children: [

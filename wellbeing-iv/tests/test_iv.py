@@ -40,30 +40,52 @@ class CatalogTest(unittest.TestCase):
         for v in dups:
             self.assertTrue({"gi", "glp1"} & {p for p, _ in v}, v)
 
-    def test_glp1_weekly_with_garlic_and_glutathione(self):
-        """11-29: 마운자로 주 1회 방문 + 영양수액(마늘 / 백옥)"""
+    def test_glp1_four_week_rotation(self):
+        """11-29: 매주 써프라민+삐콤, 1·3주 마늘/신데렐라, 2·4주 글루타치온+마그네슘+라노빈"""
         p = self.cat["programs"]["glp1"]
         self.assertTrue(all(o["per_week"] == 1 for o in p["course_options"]))
-        self.assertEqual([p["tiers"][t]["label"] for t in ["basic", "plus", "premium"]],
-                         ["마늘", "백옥", "백옥+마늘 프리미엄"])
-        self.assertIn("fursul", [k for k, _ in p["tiers"]["basic"]["bags"][0]["add"]])
-        self.assertIn("vichi", [k for k, _ in p["tiers"]["plus"]["bags"][0]["add"]])
+        t = p["tiers"]["basic"]
+        self.assertEqual(len(t["rotation"]), 2)
+        def keys(n):
+            r = E.build_recipe("glp1", "basic", {"sbp": 120}, [], self.cat, n=n)
+            return r, [[i["key"] for i in b["items"]] for b in r["bags"]], [b["base"] for b in r["bags"]]
+        for n in [1, 3]:
+            r, ks, bases = keys(n)
+            self.assertEqual(bases[0], "SUP100")
+            self.assertEqual(ks[0], ["bcx"])                       # 써프라민 + 삐콤 섞어서
+            self.assertIn(["fursul"], ks)
+            self.assertIn(["thioctic"], ks)                      # 신데렐라 단독 백
+            self.assertIn("1·3주차", r["rotation_name"])
+        for n in [2, 4]:
+            r, ks, bases = keys(n)
+            self.assertEqual(ks[0], ["bcx"])
+            self.assertIn(["vichi", "masi"], ks)
+            self.assertIn(["lanovin"], ks)                       # 라노빈은 글루타치온과 따로
+            self.assertIn("2·4주차", r["rotation_name"])
         self.assertIn("2.5mg", p["shot"]["choices"])
         sups = [r["sup"] for r in E.oral_plan("glp1")["with"]]
-        for k in ["protein", "creatine", "probiotic"]:          # 11-29: 원내 판매 보충제
+        for k in ["protein", "creatine", "probiotic"]:
             self.assertIn(k, sups)
-        r = E.build_recipe("glp1", "plus", {"sbp": 120})
-        self.assertEqual(r["tier_name"], "백옥")
-        t = E.emr_text({"total": 4}, {"n": 1, "vitals": {"sbp": 120, "weight": "70.2", "glp1": "5mg"}}, r)
+
+    def test_glp1_emr_has_dose_weight_and_week(self):
+        r = E.build_recipe("glp1", "basic", {"sbp": 120}, [], self.cat, n=2)
+        t = E.emr_text({"total": 4}, {"n": 2, "vitals": {"sbp": 120, "weight": "70.2", "glp1": "5mg"}}, r)
         self.assertIn("마운자로 5mg 피하주사", t)
         self.assertIn("BW 70.2kg", t)
+        self.assertIn("2·4주차", t)
+
+    def test_thioctic_alone(self):
+        c, _, _ = E.mix_conflicts([{"base": "NS100", "add": [["thioctic", 1], ["fursul", 1]]}], self.cat)
+        self.assertIn("ala_any", [x["rule"] for x in c])
+        c, _, _ = E.mix_conflicts([{"base": "SUP100", "add": [["thioctic", 1]]}], self.cat)
+        self.assertIn("carrier", [x["rule"] for x in c])
 
     def bags(self, pk, tk):
         return self.cat["programs"][pk]["tiers"][tk]["bags"]
 
     def test_base_rule(self):
         """기본 = N/S 100 한 백에 삐콤 + 마그네슘, 프리미엄 = 같은 백 + 써프라민 100 단독"""
-        for pk in self.cat["order"]:
+        for pk in [k for k in self.cat["order"] if k != "glp1"]:   # 마운자로는 4주 순환(따로 시험)
             for tk, t in self.cat["programs"][pk]["tiers"].items():
                 first = t["bags"][0]
                 keys = [k for k, _ in first["add"]]
@@ -105,7 +127,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertNotIn("laennec", self.all_keys(pk, tk), (pk, tk))
 
     def test_only_clinic_stock(self):
-        stock = {"NS100", "SUP100", "SHOT", "meritc", "masi", "bcx", "lanovin", "fursul", "jinko", "vichi",
+        stock = {"NS100", "SUP100", "SHOT", "meritc", "masi", "bcx", "lanovin", "fursul", "jinko", "vichi", "thioctic",
                  "dipeptiven", "laennec"}
         self.assertEqual(set(C.ING), stock)
         self.assertNotIn("hisi", C.ING)

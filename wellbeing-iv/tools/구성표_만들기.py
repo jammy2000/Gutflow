@@ -18,6 +18,12 @@ for k in cat["order"]:
         r = E.build_recipe(k, t, {"sbp": 120}, [], cat)
         T["volume_ml"] = r["volume_ml"]
         T["bag_min"] = [b["minutes"] for b in r["bags"]]
+        if T.get("rotation"):   # 회차마다 바뀌는 조제(마운자로 4주 순환)
+            T["rot_info"] = []
+            for i, rot in enumerate(T["rotation"]):
+                rr = E.build_recipe(k, t, {"sbp": 120}, [], cat, n=i + 1)
+                T["rot_info"].append({"name": rot["name"], "bags": rot["bags"], "volume_ml": rr["volume_ml"],
+                                      "min": rr["minutes"], "bag_min": [b["minutes"] for b in rr["bags"]]})
     p["oral_plan"] = E.oral_plan(k, cat)
 with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
     json.dump(cat, f, ensure_ascii=False)
