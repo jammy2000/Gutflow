@@ -327,15 +327,34 @@ def drip(volume_ml, minutes, gtt_per_ml=20):
 
 # ───────────────────────── 경구 보충제 ─────────────────────────
 
-def oral_plan(program_key, catalog=None, subtype=None, focus=None):
+def own_product(sup_key, row=None, catalog=None):
+    """시판 보충제 키 → 판매중인 자체 제품 키 (없으면 그대로).
+
+    프로그램 행의 "own"이 먼저, 없으면 보충제의 "own". 자체 제품의 own_status가 "판매중"일 때만 바꾼다.
+    """
+    cat = catalog or C.default_catalog()
+    sups = cat["supplements"]
+    own = (row or {}).get("own") or sups.get(sup_key, {}).get("own")
+    if own and sups.get(own, {}).get("own_status") == "판매중":
+        return own
+    return sup_key
+
+
+def oral_plan(program_key, catalog=None, subtype=None, focus=None, checks=None):
     """코스 중(병행)·코스 뒤(유지) 경구 보충제 목록.
 
     장면역강화는 IBS 유형(C/D/M/U)·주된 불편(복통/팽만/스트레스)에 맞춰 바꾼다.
+    자체 제품이 「판매중」이면 시판 보충제 대신 자체 제품을 보여 준다 (기획 v0.1 §3-3).
+    checks(오늘 확인 키)에 oral_remove가 있으면 그 보충제를 뺀다 (예: G-03 보울라디).
     """
     cat = catalog or C.default_catalog()
     prog = cat["programs"][program_key]
     sups = cat["supplements"]
     oral = prog.get("oral", {})
+    drop = set()
+    for ck in cat.get("checks", []):
+        if ck["key"] in set(checks or []):
+            drop.update(ck.get("oral_remove", []))
     def rows(lst):
         out = []
         for r in lst:
@@ -344,7 +363,16 @@ def oral_plan(program_key, catalog=None, subtype=None, focus=None):
                         "dose": r.get("dose") or s.get("dose", ""),
                         "weeks": r.get("weeks", 4), "why": r.get("why", ""),
                         "price": s.get("price"), "days_per_pack": s.get("days_per_pack", 30),
-                        "note": s.get("note", "")})
+                        "note": s.get("note", ""), "optional": bool(r.get("optional")),
+                        "from": r.get("from", "")})
+        return out
+    def swap(lst):
+        out = []
+        for r in lst:
+            if r["sup"] in drop:
+                continue
+            k = own_product(r["sup"], r, cat)
+            out.append(r if k == r["sup"] else dict(r, sup=k, dose=None, **{"from": r["sup"]}))
         return out
     withc = list(oral.get("with", []))
     after = list(oral.get("after", []))
@@ -365,7 +393,7 @@ def oral_plan(program_key, catalog=None, subtype=None, focus=None):
             seen.add(r["sup"])
             out.append(r)
         return out
-    return {"with": rows(uniq(withc)), "after": rows(uniq(after))}
+    return {"with": rows(uniq(swap(withc))), "after": rows(uniq(swap(after)))}
 
 
 def refill_due(last_date, days):

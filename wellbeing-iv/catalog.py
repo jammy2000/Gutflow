@@ -158,6 +158,8 @@ CHECKS = [
     {"key": "mgx", "label": "방실차단·근무력증·디곡신", "remove": ["mg"]},
     {"key": "b1x", "label": "마늘주사 뒤 불편·쇼크 경험", "remove": ["b1"]},
     {"key": "donate", "label": "1년 안 헌혈 계획", "remove": ["placenta"]},
+    {"key": "probio_risk", "label": "면역저하·중심정맥관·최근 입원/중환자실", "oral_remove": ["probiotic_d"],
+     "warn": "살아 있는 유산균은 원장님 확인 (G-02) · 보울라디 금지 (G-03)"},
     {"key": "first", "label": "처음 맞음·75세 이상", "slow": True},
 ]
 
@@ -269,9 +271,10 @@ PROGRAMS = {
         "tiers": _two(50000, 80000, "비타민B·마그네슘·비타민C", c=True),
         "meds": [],
         "oral": {
-            "with": [{"sup": "vitd", "weeks": 3, "why": "면역·뼈 건강 기본"}],
-            "after": [{"sup": "vitd", "weeks": 12, "why": "면역·뼈 건강"},
+            "with": [{"sup": "vitd", "weeks": 3, "why": "면역·뼈 건강 기본", "own": "wb_c"}],
+            "after": [{"sup": "vitd", "weeks": 12, "why": "면역·뼈 건강", "own": "wb_c"},
                       {"sup": "zinc", "weeks": 8, "why": "면역"},
+                      {"sup": "calcium", "weeks": 12, "why": "50세 이상 여성 — 칼슘 부족 흔함(KNHANES)"},
                       {"sup": "mg_oral", "weeks": 8, "why": "수면·긴장"},
                       {"sup": "omega3", "weeks": 12, "why": "혈관 관리"}],
         },
@@ -381,12 +384,14 @@ PROGRAMS = {
         "oral": {
             "with": [{"sup": "protein", "weeks": 12, "why": "식사량 줄 때 근육 지키기"},
                      {"sup": "creatine", "weeks": 12, "why": "근력운동과 함께 근육 지키기"},
-                     {"sup": "probiotic", "weeks": 12, "why": "메스꺼움·변비 등 장 불편"},
+                     {"sup": "bcomplex", "weeks": 12, "why": "덜 먹는 동안 B군 보충", "own": "wb_v"},
                      {"sup": "psyllium", "weeks": 12, "why": "변비 있을 때"},
-                     {"sup": "bcomplex", "weeks": 12, "why": "덜 먹는 동안 B군 보충"}],
+                     {"sup": "probiotic", "weeks": 12, "why": "장 불편이 있을 때만 (선택)", "optional": True},
+                     {"sup": "iron", "weeks": 12, "why": "페리틴 낮을 때만 (0·12주 검사)", "optional": True}],
             "after": [{"sup": "protein", "weeks": 12, "why": "감량 뒤 근육 유지"},
                       {"sup": "creatine", "weeks": 12, "why": "감량 뒤 근육 유지"},
-                      {"sup": "vitd", "weeks": 12, "why": "뼈·근육"}],
+                      {"sup": "vitd", "weeks": 12, "why": "뼈·근육", "own": "wb_v"},
+                      {"sup": "calcium", "weeks": 12, "why": "덜 먹는 동안 칼슘 부족"}],
         },
         "score": {"key": "glp1", "label": "메스꺼움·처짐 (0~10)", "max": 10},
         "followup_weeks": [0, 4, 8, 12],
@@ -429,7 +434,8 @@ PROGRAMS = {
         "meds": ["트리메부틴", "피나베리움", "라모세트론", "로페라마이드", "리나클로타이드",
                  "PEG(마크로골)", "산화마그네슘", "저용량 아미트립틸린", "리팍시민", "진경제"],
         "oral": {
-            "with": [{"sup": "glutamine", "weeks": 12, "why": "수액 글루타민을 먹는 것으로 이어가기"}],
+            "with": [{"sup": "glutamine", "weeks": 12, "why": "수액 글루타민을 먹는 것으로 이어가기"},
+                     {"sup": "vitd", "weeks": 12, "why": "IBS 증상 점수 개선(메타분석)"}],
             "after": [],
         },
         "subtypes": {
@@ -474,27 +480,47 @@ MERGED_FROM = {"meno": "immune", "cold": "fatigue", "hangover": "vitality", "liv
 # ───────────────────────── 원내 판매 보충제 ─────────────────────────
 # price: 1통 값(원). None = 원장님 입력 전. days_per_pack: 1통 며칠분
 SUPPLEMENTS = {
+    # own = 자체 제품 코드. 그 자체 제품의 own_status가 "판매중"이면 계획에서 자체 제품으로 바뀐다.
+    # (프로그램 행에 "own"을 따로 적으면 그 값이 먼저) — wellbeing-supplements/기획_v0.1.md
     "ors": {"name": "경구 전해질(ORS)", "dose": "1포를 물 200mL에, 설사 후마다", "days_per_pack": 3},
-    "probiotic": {"name": "유산균 복합(락토·비피더스 100억↑)", "dose": "하루 1번"},
-    "probiotic_d": {"name": "유산균(사카로마이세스 보울라디 포함)", "dose": "하루 1~2번"},
-    "probiotic_c": {"name": "유산균(비피더스 락티스 포함)", "dose": "하루 1번"},
-    "glutamine": {"name": "L-글루타민 분말", "dose": "5g 하루 3번 (15g/일)"},
-    "psyllium": {"name": "차전자피(수용성 섬유)", "dose": "3.5g부터 하루 1~2번, 물 넉넉히"},
+    "probiotic": {"name": "유산균 복합(락토·비피더스 100억↑)", "dose": "하루 1번",
+                  "note": "면역저하·중심정맥관·최근 입원/중환자실이면 원장님 확인 (G-02)"},
+    "probiotic_d": {"name": "유산균(사카로마이세스 보울라디 포함)", "dose": "하루 1~2번",
+                    "note": "중심정맥관·최근 중환자실·면역저하면 쓰지 않음 (G-03)"},
+    "probiotic_c": {"name": "유산균(비피더스 락티스 포함)", "dose": "하루 1번",
+                    "note": "면역저하·중심정맥관·최근 입원/중환자실이면 원장님 확인 (G-02)"},
+    "glutamine": {"name": "L-글루타민 분말", "dose": "5g 하루 3번 (15g/일)", "own": "wb_g"},
+    "psyllium": {"name": "차전자피(수용성 섬유)", "dose": "3.5g부터 하루 1~2번, 물 넉넉히", "own": "wb_f"},
     "peppermint": {"name": "페퍼민트 오일(장용 캡슐)", "dose": "1캡슐 하루 2~3번, 식전"},
     "theanine": {"name": "L-테아닌", "dose": "200mg 하루 1~2번"},
     "vitd": {"name": "비타민D", "dose": "2000IU 하루 1번"},
-    "vitc": {"name": "비타민C", "dose": "1000mg 하루 1번"},
-    "zinc": {"name": "아연", "dose": "15~25mg 하루 1번, 식후"},
-    "bcomplex": {"name": "고함량 비타민B(활성 B1 포함)", "dose": "하루 1번, 아침"},
-    "mg_oral": {"name": "마그네슘(글리시네이트·구연산)", "dose": "200~350mg 저녁"},
+    "vitc": {"name": "비타민C", "dose": "1000mg 하루 1번", "own": "wb_c"},
+    "zinc": {"name": "아연", "dose": "15~25mg 하루 1번, 식후", "own": "wb_c"},
+    "bcomplex": {"name": "고함량 비타민B(활성 B1 포함)", "dose": "하루 1번, 아침", "own": "wb_b"},
+    "mg_oral": {"name": "마그네슘(글리시네이트·구연산)", "dose": "200~350mg 저녁", "own": "wb_b"},
     "omega3": {"name": "오메가3", "dose": "1000mg 하루 1번"},
     "coq10": {"name": "코엔자임Q10", "dose": "100mg 하루 1번"},
     "gsh_oral": {"name": "글루타치온(설하·필름)", "dose": "하루 1번"},
     "collagen": {"name": "저분자 콜라겐", "dose": "하루 1포"},
-    "protein": {"name": "단백질 보충제(분말·음료)", "dose": "1회 단백질 20~30g, 하루 1~2번 (식사 부족할 때)"},
+    "protein": {"name": "단백질 보충제(분말·음료)", "dose": "1회 단백질 20~30g, 하루 1~2번 (식사 부족할 때)",
+                "own": "wb_m"},
     "creatine": {"name": "크레아틴(모노하이드레이트)", "dose": "하루 3~5g, 물 충분히 (근력운동과 함께)",
-                 "note": "콩팥병이면 쓰지 않음 · 먹는 동안 혈청 크레아티닌이 조금 오를 수 있음(검사 해석 주의)"},
+                 "note": "콩팥병이면 쓰지 않음 · 먹는 동안 혈청 크레아티닌이 조금 오를 수 있음(검사 해석 주의)",
+                 "own": "wb_m"},
     "silymarin": {"name": "밀크씨슬(실리마린)", "dose": "하루 1~2번"},
+    "calcium": {"name": "칼슘·비타민D(구연산칼슘)", "dose": "칼슘 500mg 저녁 (나눠서)", "own": "wb_k"},
+    "iron": {"name": "철분(비헴철)", "dose": "하루 1번, 빈속 또는 비타민C와",
+             "note": "페리틴·빈혈 검사로 낮을 때만"},
+
+    # ── 자체 제품 (가칭, 기획 v0.1) — own_status: 개발중 | 판매중 | 중단 ──
+    "wb_m": {"name": "[웰빙] 근육 지킴 (단백질25g·크레아틴3g·D)", "dose": "1포 하루 1번만 (크레아틴 3g 고정), 근력운동 날 꼭",
+             "own_status": "개발중", "note": "콩팥병이면 쓰지 않음 (크레아틴)"},
+    "wb_v": {"name": "[웰빙] 덜 먹는 날 멀티", "dose": "1정 아침 식후", "own_status": "개발중"},
+    "wb_b": {"name": "[웰빙] 활력 B·마그네슘", "dose": "아침 B 1정 + 저녁 Mg 1정", "own_status": "개발중"},
+    "wb_c": {"name": "[웰빙] 면역 C·D·아연", "dose": "1정 하루 1번, 식후", "own_status": "개발중"},
+    "wb_k": {"name": "[웰빙] 뼈·잠 칼슘 (Ca·D·Mg)", "dose": "저녁 2정 (나눠서)", "own_status": "개발중"},
+    "wb_g": {"name": "[웰빙] 장 회복 글루타민 5g", "dose": "1포 하루 3번 (15g/일)", "own_status": "개발중"},
+    "wb_f": {"name": "[웰빙] 장 편안 섬유 (차전자피)", "dose": "1포부터 하루 2포까지, 물 300mL", "own_status": "개발중"},
 }
 
 
@@ -553,7 +579,7 @@ def apply_overrides(cat, ov):
                     t[f] = tv[f]
     for sk, sv in (ov.get("supplements") or {}).items():
         if sk in cat["supplements"]:
-            for f in ("price", "dose", "name", "days_per_pack"):
+            for f in ("price", "dose", "name", "days_per_pack", "own_status"):
                 if f in sv:
                     cat["supplements"][sk][f] = sv[f]
     if "package_discount" in ov:

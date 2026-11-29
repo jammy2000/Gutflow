@@ -251,7 +251,7 @@ function courseCard(c){
   const plan = c.oral_plan || {with:[], after:[]};
   const lastBy = {}; c.refills.forEach(r => lastBy[r.sup] = r);
   const supRow = (r, phase) => { const rf = lastBy[r.sup];
-    return `<tr><td><b>${esc(r.name)}</b><br><span class="small muted">${esc(r.dose)} · ${r.weeks}주 · ${esc(r.why)}</span>${SUP(r.sup).note?`<br><span class="small" style="color:var(--red)">⚠ ${esc(SUP(r.sup).note)}</span>`:""}</td>
+    return `<tr><td><b>${esc(r.name)}</b><br><span class="small muted">${r.optional?"(선택) ":""}${esc(r.dose)} · ${r.weeks}주 · ${esc(r.why)}${r.from?" · 시판 "+esc(SUP(r.from).name)+" 대신":""}</span>${SUP(r.sup).note?`<br><span class="small" style="color:var(--red)">⚠ ${esc(SUP(r.sup).note)}</span>`:""}</td>
      <td class="small">${phase}</td>
      <td class="small">${rf ? "지급 "+md(rf.last)+"<br>다음 "+mdw(rf.due) : "—"}</td>
      <td class="noprint"><button class="btn sm ghost" onclick="giveOral(${c.id},'${r.sup}')">지급</button></td></tr>`; };
@@ -634,10 +634,11 @@ function viewSettings(el){
       <select id="ni_grp"><option value="">섞기 묶음 없음</option>${groupOpts.map(g=>`<option>${g}</option>`).join("")}</select>
       <button class="btn" id="ni_add">추가</button></div>
       <p class="small muted">섞기 묶음을 고르면 그 묶음의 「같이 섞으면 안 되는 조합」 규칙이 똑같이 적용됩니다.</p></div>
-   <div class="card"><h2>보충제 값</h2><table><tr><th>보충제</th><th>먹는 법</th><th>1통 며칠</th><th>1통 값</th></tr>` +
+   <div class="card"><h2>보충제 값</h2><table><tr><th>보충제</th><th>먹는 법</th><th>1통 며칠</th><th>1통 값</th><th>자체 제품</th></tr>` +
      Object.entries(cat.supplements).map(([k,s]) => `<tr data-sup="${k}"><td><b>${esc(s.name)}</b></td><td><input type="text" data-sf="dose" value="${esc(s.dose)}" style="width:100%"></td>
        <td><input type="number" data-sf="days_per_pack" value="${s.days_per_pack}" style="width:80px"></td>
-       <td><input type="number" data-sf="price" value="${s.price??""}" placeholder="입력" style="width:120px"></td></tr>`).join("") + `</table></div>
+       <td><input type="number" data-sf="price" value="${s.price??""}" placeholder="입력" style="width:120px"></td>
+       <td>${s.own_status ? `<select data-sf="own_status">${["개발중","판매중","중단"].map(o=>`<option ${o===s.own_status?"selected":""}>${o}</option>`).join("")}</select>` : (s.own ? `<span class="small muted">→ ${esc(SUP(s.own).name)}</span>` : "")}</td></tr>`).join("") + `</table></div>
    </div>${sidePanel(conf.map(c=>c.rule))}</div>`;
   const collect = () => {
     const out = {programs:{}, supplements:{}, package_discount:+$("#disc").value};
@@ -650,7 +651,7 @@ function viewSettings(el){
       if(!box.querySelector("[data-rot]")) out.programs[pk].tiers[tk].bags = bags;
     });
     el.querySelectorAll("[data-sup]").forEach(tr => { const o = {};
-      tr.querySelectorAll("[data-sf]").forEach(i => { const f=i.dataset.sf; o[f] = f==="dose" ? i.value : (i.value===""?null:+i.value); });
+      tr.querySelectorAll("[data-sf]").forEach(i => { const f=i.dataset.sf; o[f] = (f==="dose"||f==="own_status") ? i.value : (i.value===""?null:+i.value); });
       out.supplements[tr.dataset.sup] = o; });
     return out;
   };

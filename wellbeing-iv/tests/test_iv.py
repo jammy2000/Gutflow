@@ -385,6 +385,33 @@ class MathTest(unittest.TestCase):
         self.assertIn("glutamine", c)
         self.assertIn("peppermint", [r["sup"] for r in E.oral_plan("gut", subtype="D", focus=["pain"])["after"]])
 
+    def test_own_product_switch(self):
+        """기획 v0.1: 자체 제품이 「판매중」이 되면 시판 대신 자체 제품 (홍길동 마운자로 가짜 코스)"""
+        sups = [r["sup"] for r in E.oral_plan("glp1")["with"]]
+        self.assertIn("protein", sups)                    # 개발중 → 시판 그대로
+        cat = C.apply_overrides(C.default_catalog(), {"supplements": {"wb_m": {"own_status": "판매중"},
+                                                                       "wb_v": {"own_status": "판매중"}}})
+        w = E.oral_plan("glp1", cat)["with"]
+        ks = [r["sup"] for r in w]
+        self.assertIn("wb_m", ks)
+        self.assertNotIn("protein", ks)
+        self.assertNotIn("creatine", ks)                  # 단백질·크레아틴 → 근육 지킴 하나로
+        self.assertEqual(ks.count("wb_m"), 1)
+        self.assertIn("wb_v", ks)                         # 행 own: 마운자로 B군 → 멀티
+        self.assertEqual([r["from"] for r in w if r["sup"] == "wb_m"], ["protein"])
+        # 피로 프로그램의 B군은 보충제 기본 own(wb_b) — 개발중이면 그대로
+        self.assertIn("bcomplex", [r["sup"] for r in E.oral_plan("fatigue", cat)["with"]])
+
+    def test_glp1_probiotic_optional_and_g03(self):
+        w = {r["sup"]: r for r in E.oral_plan("glp1")["with"]}
+        self.assertTrue(w["probiotic"]["optional"])       # P-08: 장 불편이 있을 때만
+        self.assertTrue(w["iron"]["optional"])
+        # 홍마루(장염 뒤) — 중심정맥관 등 → 보울라디 빼기
+        after = [r["sup"] for r in E.oral_plan("gi", checks=["probio_risk"])["after"]]
+        self.assertNotIn("probiotic_d", after)
+        self.assertIn("probiotic_d", [r["sup"] for r in E.oral_plan("gi")["after"]])
+        self.assertIn("vitd", [r["sup"] for r in E.oral_plan("gut", subtype="D")["with"]])
+
     def test_emr_width(self):
         r = E.build_recipe("dizzy", "premium", {"sbp": 98})
         t = E.emr_text({"total": 4}, {"n": 1, "vitals": {"sbp": 98, "dbp": 60}, "start_time": "10:00",
