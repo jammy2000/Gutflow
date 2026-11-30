@@ -1,0 +1,46 @@
+https://www.law.go.kr/법령/의료법시행규칙	2026-11-30	실패(upstream request failed, 헤드리스 3회·curl)	의료법 시행규칙 본문 1차 시도
+https://www.law.go.kr/LSW/lsInfoP.do?lsId=007863&ancYnChk=0	2026-11-30	실패(curl 000 4회, 헤드리스 upstream failed 4회)	의료법 시행규칙 현행본
+https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265647	2026-11-30	성공(구버전 2024.9.26, 미사용)	의료법 시행규칙 구버전
+https://www.law.go.kr/법령/의료법시행규칙	2026-11-30	성공(헤드리스 재시도 루프)	의료법 시행규칙(시행 2026.6.12. 부령 제1177호): 제34조, 제38조, 제39조, 제39조의18, 부칙(2017.2.3.) 제2~4조
+https://www.law.go.kr/법령/의료법시행규칙	2026-11-30	성공(WebFetch, 본문 없음)	시행일·부령번호만 확인
+https://www.law.go.kr/법령/의료법시행규칙/제38조	2026-11-30	성공(WebFetch, 본문 없음)	조문 직접 링크 시도
+https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=164901729&bylClsCd=110201	2026-11-30	실패(ECONNRESET 3회)	별표4 HWP
+https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=164901731&bylClsCd=110201	2026-11-30	성공(Playwright)	별표4 의료기관 시설규격 PDF(개정 2024.10.25.): 입원실 4병상·1.5m·6.3㎡·손씻기·환기
+https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=164901745&bylClsCd=110201	2026-11-30	성공(Playwright, HWP 직접 파싱)	별표5 의료인 정원: 간호사 입원 2.5명당 1, 외래 12명=입원 1명
+https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=164901747&bylClsCd=110201	2026-11-30	실패(ECONNRESET 7회)	별표5 PDF
+https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=164901719&bylClsCd=110201	2026-11-30	실패(ECONNRESET 4회)	별표3 종류별 시설기준 PDF
+https://www.law.go.kr/법령/의료법	2026-11-30	성공(기존 사본 재열람, 시행 2026.11.12.)	의료법 제3조, 제3조의2, 제4조의2, 제36조, 제41조, 제47조의3
+https://www.law.go.kr/법령/소방시설설치및관리에관한법률시행령	2026-11-30	성공(헤드리스)	소방시설법 시행령(시행 2026.10.2.) 제30조 방염 대상
+https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169556583&bylClsCd=110201	2026-11-30	실패(ECONNRESET 4회)	소방 별표4 PDF
+https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169556581&bylClsCd=110201	2026-11-30	성공(Playwright, HWP 파싱)	소방 별표4(개정 2026.9.29.): 입원실 의원 간이스프링클러·자동화재속보설비
+https://www.law.go.kr/법령/국민건강보험법시행령	2026-11-30	실패(upstream failed 6회)	건보법 시행령 본문
+https://www.law.go.kr/법령/의료급여법시행령	2026-11-30	실패(upstream failed 4회, 백그라운드 중단)	의료급여법 시행령 본문
+https://www.law.go.kr/LSW/flDownload.do?flSeq=169130851	2026-11-30	성공(Playwright 2회째)	국민건강보험법 시행령 별표2(개정 2026.11.30.): 입원 20%+식대 50%, 중증 5%
+https://www.law.go.kr/LSW/flDownload.do?flSeq=166425739	2026-11-30	성공(Playwright)	의료급여수가의 기준 및 일반기준(제2026-138호까지): 식대 4,230원, 1종·2종 본인부담, 장애인의료비 기재
+https://www.law.go.kr/LSW/flDownload.do?flSeq=167071521	2026-11-30	실패(ECONNRESET 3회)	산정특례 관련 첨부(내용 미확인)
+https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=452	2026-11-30	실패(접속 불가 000)	건보공단 법령DB 의료법 시행규칙
+https://www.fsc.go.kr/no010101/86831?curPage=1	2026-11-30	실패(허용 호스트 아님)	5세대 실손 보도자료
+https://www.hira.or.kr/ra/ebook/list.do?pgmid=HIRAA030402000000	2026-11-30	성공(헤드리스, 키워드 검색)	HIRA 전자책 목록: 2026년 1월판 건강보험요양급여비용
+https://www.hira.or.kr/ebooksc/2026/03/BZ202603053039374.pdf	2026-11-30	성공(curl 실패 후 Playwright)	2026년 1월판 건강보험요양급여비용: 의원 95.6원, 입원료 AB4·간호등급, 낮병동 AF400, 식대, 주사·검사 점수, 장애인 가산
+https://www.hira.or.kr/ebooksc/2026/08/BZ202608113877543.pdf	2026-11-30	성공(Playwright)	2026 요양급여 세부사항과 심사지침: 간호관리료 차등 기준, 6시간 기산점, 입원료 일반원칙, V193
+https://www.hira.or.kr/ebooksc/2026/09/BZ202609033992942.pdf	2026-11-30	성공(Playwright)	2025년 요양급여 청구 부당사례 모음집: 허위 입원·AF400·외박 사례
+https://www.hira.or.kr/ebooksc/2026/10/BZ202610064148352.pdf	2026-11-30	성공(Playwright, 거의 미사용)	요양급여 청구 자율점검 사례모음집
+https://www.hira.or.kr/bbs/157/2024/02/BZ202402169628340.pdf	2026-11-30	성공(Playwright)	장애인 건강 주치의 4단계 시범사업 지침(2024.2.28.): 수가 점수·주기·본인부담
+https://www.mohw.go.kr/menu.es?mid=a10708030100	2026-11-30	성공(헤드리스)	복지부 의료급여 안내: 1종 입원 없음, 2종 입원 10%, 상한제
+https://www.mohw.go.kr/boardDownload.es?bid=0027&list_no=1492342&seq=2	2026-11-30	성공(P8 사본 재열람)	복지부 2026.10.28. 보도자료: 2027 환산지수 96.5원, 입원료 7% 인상, 병원 식대
+https://www.health.kr/api/searchDrug?drugName=하트만	2026-11-30	성공	하트만 1L 약가 1,586~1,800원
+https://www.health.kr/api/searchDrug?drugName=생리식염	2026-11-30	성공	생리식염수 1L 약가 1,595원
+https://www.data.go.kr/data/15077713/fileData.do	2026-11-30	성공(P3 다운로드 CSV 재사용)	HIRA 행위별 통계 2025: 의원 AB4 입원일수·등급 분포, AF400, Y2400
+https://www.medicaltimes.com/Main/view.html?ID=1101506	2026-11-30	검색요약만(WebSearch)	의원은 '각종 병원' 아님(의정부지법 2005노704) 인용
+https://www.medicaltimes.com/Mobile/News/NewsView.html?ID=1146867	2026-11-30	검색요약만(WebSearch)	의료인 정원 계산, 간호조무사 대체 설명
+https://m.go.seoul.co.kr/news/2019/08/06/20190806014004	2026-11-30	검색요약만(WebSearch)	2019 소방시설법 시행령 개정: 입원실 의원 간이스프링클러
+https://m.dailypharm.com/user/news/265375	2026-11-30	검색요약만(WebSearch)	2005 HIRA: 단순 약제 투약은 낮병동 입원료 불가
+https://www.newsis.com/view/NISX20250310_0003092376	2026-11-30	검색요약만(WebSearch)	금감원 2025.3. 실손 판례: 입원은 6시간 체류·증상 종합 판단
+https://medigatenews.com/news/3602784827	2026-11-30	검색요약만(WebSearch)	2026다202566 하지정맥류 입원 필요성 엄격 판단 보도
+https://www.lawtalk.co.kr/case-lenses/23523	2026-11-30	검색요약만(WebSearch)	6시간 미만 입원 통원비만 인정 사례
+https://www.heraldk.com/article/2025101319000626189	2026-11-30	검색요약만(WebSearch)	2025.10. 미용·수액 시술 위장 실손 사기 의원장 구속
+https://zdnet.co.kr/view/?no=20260701110641	2026-11-30	검색요약만(WebSearch)	2026.7.1. 도수치료 관리급여 시행
+https://medicaltimes.com/Main/News/NewsView.html?ID=1168839	2026-11-30	검색요약만(WebSearch)	장애인 건강주치의 참여 791명(2026.4.)
+https://www.dailymedi.com/news/news_view.php?wr_id=940023	2026-11-30	검색요약만(WebSearch)	장애인 건강주치의 부진·수가 구조
+https://gangdong.go.kr/web/newportal/contents/gdp_005_001_008_005_003	2026-11-30	검색요약만(WebSearch)	장애인 의료비 지원 대상(2종·차상위 장애인)
+https://www.infogoodman.com/2025/07/Comparison-of-nurse-salaries-by-hospital-size.html	2026-11-30	검색요약만(WebSearch)	간호사 연봉 블로그(신뢰도 낮음, 인건비 가정용)
