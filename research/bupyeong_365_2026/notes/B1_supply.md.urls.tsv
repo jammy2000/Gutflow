@@ -1,0 +1,46 @@
+https://www.data.go.kr/data/15051059/fileData.do	2026-12-22	실패(curl connection reset; WebFetch로 메타만)	심평원 전국 병의원 및 약국 현황 페이지
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15051059	2026-12-22	성공(WebFetch)	15051059 파일정보: FILE_000000007735984, 2026.9 zip
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007735984&fileDetailSn=1	2026-12-22	실패(10MB 초과, curl reset)	심평원 병의원 zip(전문의·장비)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=3045143	2026-12-22	성공	인천시 의료기관 현황 20251231 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003623438&fileDetailSn=1	2026-12-22	성공	인천광역시_의료기관 현황_20251231.csv (병상·진료과목)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=3045121	2026-12-22	성공	부평구 의료기관 현황 20250912 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003558184&fileDetailSn=1	2026-12-22	성공	인천광역시 부평구_의료기관 현황.csv (685곳)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15156506	2026-12-22	성공	건보공단 검진기관별 검진유형 20251031 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003562575&fileDetailSn=1	2026-12-22	성공	검진기관별 검진유형내역.csv
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15127570	2026-12-22	성공	만성질환관리 참여의원 20240331 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000002899657&fileDetailSn=1	2026-12-22	성공	일차의료 만성질환관리 시범사업 참여의원 목록.csv
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15149306	2026-12-22	성공	재택의료시범대상기관 20250821 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003246602&fileDetailSn=1	2026-12-22	성공	재택의료시범대상기관.csv (시군구별 종별 수)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15124763	2026-12-22	성공	장기요양기관 시설별 현황 20260610 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003660622&fileDetailSn=1	2026-12-22	성공	장기요양기관 시설별 현황 xlsx (일반·입소·인력)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=3078614	2026-12-22	성공	부평구 노인복지시설 현황 20250814 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003239271&fileDetailSn=1	2026-12-22	성공	부평구_노인복지시설 현황.csv
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15142232	2026-12-22	성공	건보공단 본부 및 지사 현황 20250224 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003672210&fileDetailSn=1	2026-12-22	성공	건보공단 지사 현황.csv (인천부평지사)
+https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1492060&mid=a10503010100&nPage=1&tag=	2026-12-22	성공	복지부 보도자료 2026-09-29 지역사회 일차의료 혁신 시범사업 시작
+https://www.mohw.go.kr/boardDownload.es?bid=0027&list_no=1492060&seq=2	2026-12-22	성공	위 보도자료 PDF(붙임2 참여기관 명단)
+https://mohw.go.kr/board.es?act=view&bid=0003&list_no=1491204&mid=a10501010100&nPage=1&tag=	2026-12-22	실패(호스트 미허용, www 없이)	참여기관 선정 공고
+https://www.incheon.go.kr/infohub/HUB030301	2026-12-22	성공	인천시 응급의료기관 21개소 목록(업데이트 2026-07-03)
+https://www.incheon.go.kr/welfare/WE060703	2026-12-22	성공	인천시 통합돌봄 군구·동 담당자 연락처(2026-09-13)
+https://www.incheon.go.kr/health/HE010102	2026-12-22	성공	인천시 보건소 현황(부평구보건소·지소, 2026-07-14)
+https://www.hira.or.kr/bbs/157/2025/04/BZ202504251515193.pdf	2026-12-22	실패(30초 무응답)	심평원 첨부(진료협력 관련 추정)
+https://www.hira.or.kr/bbs/157/2025/10/BZ202510272416307.pdf	2026-12-22	실패(30초 무응답)	심평원 첨부(방문진료 참여기관 추정)
+https://opendata.hira.or.kr/op/opc/selectOpenData.do?sno=11925	2026-12-22	실패(30초 무응답)	심평원 개방포털 병의원 현황
+https://www.kgnews.co.kr/mobile/article.html?no=891881	2026-12-22	실패(호스트 미허용; 검색 요약만)	다나은365의원 소아 야간·휴일 진료(2026-04-16)
+https://www.medigatenews.com/news/2803059663	2026-12-22	실패(호스트 미허용; 검색 요약만)	치매관리주치의 2차 확대 인천 부평 포함(2026-07-31)
+https://dailymedi.com/news/news_view.php?wr_id=943443	2026-12-22	검색 요약만	인천 상급종병 재지정 경합, 인천성모 717병상
+https://www.kukinews.com/article/view/kuk202607160027	2026-12-22	검색 요약만	인천성모 권역응급의료센터 신규 지정(2026-11-01~)
+https://medicaltimes.com/Main/News/NewsView.html?ID=1164050	2026-12-22	검색 요약만	부평세림병원 267병상(2025-06)
+https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=16213	2026-12-22	검색 요약만	근로복지공단 인천병원 24시간 응급실(2024-02)
+https://www.kyeongin.com/article/1691427	2026-12-22	검색 요약만	인천 암 진료협력병원 4곳·부평세림 비암 진료협력병원
+https://dailymedi.com/news/news_view.php?wr_id=933935	2026-12-22	검색 요약만	재택의료센터 90곳 추가(422곳, 2026-02)
+https://dailymedi.com/news/news_view.php?wr_id=937436	2026-12-22	검색 요약만	재택의료센터 50곳 추가(463곳, 2026-06)
+https://www.kyeonggi.com/article/20231212580216	2026-12-22	실패(호스트 미허용; 검색 요약만)	부평구 재택의료 시범 장관상(2023)
+https://dailymedi.com/news/news_view.php?wr_id=933591	2026-12-22	검색 요약만	방문진료 시범 94곳 신규·2028 연장
+https://www.goodoc.co.kr/hospitals/72145	2026-12-22	검색 요약만	부평 내과 진료시간(민간)
+https://www.yugacrew.com/incheon/bupyeonggu/hospital-article/sunday__%EB%82%B4%EA%B3%BC__0	2026-12-22	실패(호스트 미허용; 검색 요약만)	부평 일요일 진료 내과(민간)
+https://www.yugacrew.com/incheon/bupyeonggu/hospital-article/holiday__%EB%82%B4%EA%B3%BC__0	2026-12-22	실패(호스트 미허용; 검색 요약만)	부평 공휴일 진료 내과(민간)
+https://my-doctor.io/dept-hub/내과/야간진료/인천-부평구	2026-12-22	실패(호스트 미허용; 검색 요약만)	부평 야간진료 내과(민간)
+https://goodoc.co.kr/hospitals/82986	2026-12-22	검색 요약만	다나은365의원 주소(민간)
+https://medieus.com/sub_detail/hospital_detail.asp?hos_num=142	2026-12-22	검색 요약만	부평세림병원 소화기센터(민간)
+https://www.data.go.kr/data/15000736/openapi.do	2026-12-22	검색 요약만	E-Gen 병의원 찾기 API(dutyTime, 인증키 필요)
