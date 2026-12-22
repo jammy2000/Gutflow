@@ -1,0 +1,68 @@
+https://www.data.go.kr/data/15085552/fileData.do	2026-12-22	성공(WebFetch 메타)	부평구 구전체 65세이상 데이터셋 메타; curl은 connection reset
+https://www.data.go.kr/catalog/15085590/fileData.json	2026-12-22	성공	동별 65세이상 메타(기준 20260531)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15085590&fileDetailSn=1	2026-12-22	성공(1회 503 후 재시도)	atchFileId FILE_000000003661812
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003661812&fileDetailSn=1	2026-12-22	성공	부평구 동별 65세이상 CSV(2026-05-31)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15085585&fileDetailSn=1	2026-12-22	성공	atchFileId FILE_000000003661814
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003661814&fileDetailSn=1	2026-12-22	성공	부평구 동별 1세간격 인구 CSV(2026-05-31)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=3044322&fileDetailSn=1	2026-12-22	성공	atchFileId FILE_000000003603677
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003603677&fileDetailSn=1	2026-12-22	성공	부평구 동별 인구·세대(2026-01-31)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15167608&fileDetailSn=1	2026-12-22	성공	atchFileId FILE_000000007699176
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007699176&fileDetailSn=1	2026-12-22	성공(첫 시도 503)	부평구 주요지역 유동인구 CSV(2024.6~2026.5)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15159353&fileDetailSn=1	2026-12-22	성공	atchFileId FILE_000000007624190
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007624190&fileDetailSn=1	2026-12-22	성공	인천교통공사 역별 일별 시간대별 이용인원(2025.1~2026.6)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15044250&fileDetailSn=1	2026-12-22	성공(무관)	서울교통공사 승하차순위; 부평역(코레일) 없음
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15157342&fileDetailSn=1	2026-12-22	성공(무관)	구리 8호선 자료
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=3051420&fileDetailSn=1	2026-12-22	성공	장기요양 인정현황 전국(시군구 없음)
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007649180&fileDetailSn=1	2026-12-22	성공	장기요양 인정현황 연도별 전국
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=3051421&fileDetailSn=1	2026-12-22	성공	장기요양 등급판정 현황 2026-11 메타
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007799030&fileDetailSn=1	2026-12-22	성공	등급판정 현황 2026-11(시도 단위만)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15055021&fileDetailSn=1	2026-12-22	성공	atchFileId FILE_000000003675054
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003675054&fileDetailSn=1	2026-12-22	성공	인천 외국인 국적별 등록현황 군구별(2026-06-30)
+https://www.data.go.kr/tcs/dss/selectDataSetList.do?keyword=부평구+인구&perPage=40	2026-12-22	성공	부평구 인구 데이터셋 목록
+https://www.data.go.kr/tcs/dss/selectDataSetList.do?keyword=장기요양+시군구+인정자&perPage=40	2026-12-22	성공	장기요양 데이터셋 목록
+https://www.data.go.kr/tcs/dss/selectDataSetList.do?keyword=부평구&perPage=100&org=인천광역시+부평구	2026-12-22	실패(503)	부평구 데이터셋 전체 목록
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007699176&fileDetailSn=1&dataNm=%EC%9D%B8%EC%B2%9C	2026-12-22	실패(503)	유동인구 재시도
+https://jumin.mois.go.kr/statMonth.do	2026-12-22	성공(일부)	2026-11 전국·시도 인구; 부평 행은 JS라 못 읽음; curl·Playwright는 실패
+https://jumin.mois.go.kr/statMonth.do?sltOrgType=1&sltOrgLvl1=2800000000&sltOrgLvl2=2823700000&sltUndefType=&nowYear=2026&searchYearMonth=month&searchYearStart=2026&searchMonthStart=11&searchYearEnd=2026&searchMonthEnd=11&gender=gender&sum=sum	2026-12-22	성공(일부)	인천 3,072,459명(2026-11); 부평 행 없음
+https://www.icbp.go.kr/main/	2026-12-22	실패(JS 접근확인 페이지/connection reset)	부평구청
+https://www.icbp.go.kr/main/administration/statistics/population.jsp	2026-12-22	실패(JS 접근확인)	부평구 주민등록 인구통계 게시판
+https://www.incheon.go.kr/IC040102	2026-12-22	성공	인천 행정구역(2026-07-01, 부평 22개동)
+https://www.incheon.go.kr/welcomecenter/WEL060303	2026-12-22	성공	인천 외국인주민 2024(시도 합계)
+https://www.incheon.go.kr/eco/ECO010501/397	2026-12-22	성공	부평국가산단 현황(2012년 말)
+https://www.incheon.go.kr/en/EN020401/2164484	2026-12-22	성공	캠프마켓 D구역 반환(2023-12-20)
+https://www.kdca.go.kr/bbs/kdca/42/311452/download.do	2026-12-22	성공	2026 지역건강통계 한눈에 보기(요약) PDF
+https://www.kdca.go.kr/bbs/kdca/42/311451/download.do	2026-12-22	성공	2026 지역사회건강조사 결과 보도자료 PDF(2026-12-17)
+https://www.kdca.go.kr/bbs/kdca/42/310235/artclView.do	2026-12-22	성공	2025 지역건강통계 통계집 게시물
+https://www.kdca.go.kr/bbs/kdca/42/305549/download.do	2026-12-22	실패(10MB 초과)	2025 지역건강통계 한눈에 보기 통계집 zip
+https://www.kdca.go.kr/bbs/capital/153/artclList.do	2026-12-22	성공	수도권 만성질환 통계 알리미 목록(1~3쪽)
+https://www.kdca.go.kr/bbs/capital/153/310112/download.do	2026-12-22	성공	알리미 제2권 제17호(건강생활실천율)
+https://www.kdca.go.kr/bbs/capital/153/311070/artclView.do	2026-12-22	성공	알리미 제2권 제7호(고혈압) 게시물
+https://www.kdca.go.kr/bbs/capital/153/307585/download.do	2026-12-22	성공	알리미 제2권 제7호 PDF: 부평 고혈압 22.7%, 진료 83,972명
+https://www.kdca.go.kr/bbs/capital/153/313434/artclView.do	2026-12-22	성공	알리미 제2권 제19호(당뇨) 게시물
+https://www.kdca.go.kr/bbs/capital/153/310784/download.do	2026-12-22	성공	알리미 제2권 제19호 PDF: 부평 당뇨 9.3%, 진료 46,389명
+https://www.kdca.go.kr/bbs/capital/153/310361/artclView.do	2026-12-22	성공	알리미 제2권 제3호(비만) 게시물
+https://www.kdca.go.kr/bbs/capital/153/307579/download.do	2026-12-22	성공	알리미 제2권 제3호 PDF: 부평 비만 38.3%, 체중조절 시도 65.9%
+https://www.kdca.go.kr/bbs/capital/153/311160/artclView.do	2026-12-22	성공(무관)	제2권 제8호(저작불편)
+https://www.kdca.go.kr/bbs/capital/153/313570/artclView.do	2026-12-22	성공(무관)	제2권 제20호(음주)
+https://www.kdca.go.kr/bbs/capital/153/310560/artclView.do	2026-12-22	성공(무관)	제2권 제4호(신체활동)
+https://k-calc.com/region/Incheon/Bupyeong-gu	2026-12-22	실패(WebFetch DNS 차단)	WebSearch 요약만 사용(2026-06 488,191명, 외국인 2024)
+https://wikidocs.net/blog/@sinnake_town/27878/	2026-12-22	실패(DNS 차단)	동네별 인구 블로그
+https://www.yeonsu.go.kr/main/administration/open_info/population.asp?page=v&seq=13500	2026-12-22	실패(DNS 차단)	연수구 인구
+https://www.incheontoday.com/news/articleView.html?idxno=325222	2026-12-22	실패(DNS 차단)	인천 비만율 기사; WebSearch 요약 사용
+https://kgnews.co.kr/mobile/article.html?no=891881	2026-12-22	실패(DNS 차단)	다나은365의원 기사; WebSearch 요약 사용
+https://council.icbp.go.kr/attach/bbs/membergroup/0f2b0591fac9466578651b9c626bea43.pdf	2026-12-22	실패(DNS 차단)	부평구의회 다문화 연구(2025-10)
+https://incheon.korcham.net/file/dext5uploaddata/2025/2025년 Summary 인천경제통계.pdf	2026-12-22	실패(DNS 차단)	인천경제통계 요약; WebSearch 요약 사용
+https://www.ii.re.kr/base/board/read?boardManagementNo=63&boardNo=18363	2026-12-22	실패(DNS 차단)	인천연구원 외국인 데이터브리프
+https://www.moj.go.kr/bbs/immigration/227/602694/artclView.do	2026-12-22	실패(DNS 차단)	법무부 등록외국인 지역별
+https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000014	2026-12-22	실패(DNS 차단)	행안부 외국인주민 현황
+https://eiec.kdi.re.kr/policy/materialView.do?num=288644	2026-12-22	실패(DNS 차단)	2025 외국인주민 현황 첨부
+https://namu.wiki/w/%EB%B6%80%ED%8F%89%EA%B5%AC	2026-12-22	성공(WebSearch 요약만)	2015·2020·2025 인구
+https://www.kmaeil.com/news/articleView.html?idxno=655057	2026-12-22	성공(WebSearch 요약만)	인천 군구별 비만율(허종식 의원실)
+https://www.dailypharm.com/user/news/340874	2026-12-22	성공(WebSearch 요약만)	소아 야간·휴일 진료기관 추가(365온메디의원 계양)
+https://www.kyeongin.com/article/1760845	2026-12-22	성공(WebSearch 요약만)	인천 노인의료복지시설, 부평 65곳(2024)
+https://www.incheonilbo.com/news/articleView.html?idxno=1335400	2026-12-22	성공(WebSearch 요약만)	2025 인천 외국인주민 174,824명
+https://www.cancer.go.kr/lay1/S1T654C655/contents.do	2026-12-22	성공(WebSearch 요약만)	2023 암유병자 2,732,906명
+https://www.dailian.co.kr/news/view/1624363/	2026-12-22	성공(WebSearch 요약만)	인천 암검진 수검률 45.13%
+https://www.heraldk.com/article/2026022400505924102	2026-12-22	성공(WebSearch 요약만)	대장암 검진 대장내시경 도입 추진
+https://smartcity.go.kr/2021/12/01/부평구-정책수립과-상권분석-모두-활용-가능한-유동/	2026-12-22	성공(WebSearch 요약만)	부평역 유동인구 2019·2020
+https://www.kyeonggi.com/article/20260708580477	2026-12-22	성공(WebSearch 요약만)	인천 공공심야약국 34곳, 부평 4곳
