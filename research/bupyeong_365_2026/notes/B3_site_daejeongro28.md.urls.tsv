@@ -1,0 +1,39 @@
+https://www.data.go.kr/data/15132642/fileData.do	2026-12-22	성공(WebFetch)	인천시 GIS 의원 현황 20250630 메타(x·y좌표)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15132642	2026-12-22	성공	파일정보 FILE_000000003255251
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003255251&fileDetailSn=1	2026-12-22	성공	인천 의원 1,867곳 좌표 CSV(대정로 28 좌표 포함)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=3045123	2026-12-22	성공	부평구 약국 현황 20260201 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003620563&fileDetailSn=1	2026-12-22	성공	부평구 약국 258행 CSV
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15041300	2026-12-22	성공	국가철도공단 수도권1호선 역위치 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007740324&fileDetailSn=1	2026-12-22	성공(1회 503 후)	코레일 부평역 좌표
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15083751	2026-12-22	성공(1회 503 후)	인천교통공사 도시철도역사정보 20260630 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007619766&fileDetailSn=1	2026-12-22	성공(2회 503 후)	인천1·7호선 역 좌표
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15041338	2026-12-22	실패(503)	국가철도공단 인천1호선 역위치
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15134149	2026-12-22	성공	부평구 홈페이지 지역정보 20240828 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003017233&fileDetailSn=1	2026-12-22	성공	부평구 지역정보 3,453건(위경도·행정동: 약국·복지·시장·기관)
+https://www.data.go.kr/data/15004329/fileData.do	2026-12-22	성공	인천교통공사 역별일별 이용인원 메타
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15004329	2026-12-22	성공	파일정보 FILE_000000007624038
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007624038&fileDetailSn=1	2026-12-22	성공	역별 일별 이용인원 CSV(우대권 구분 없음 확인)
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15074309	2026-12-22	성공	인천 시내버스 정류소 현황 20260228 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003609211&fileDetailSn=1	2026-12-22	성공	정류소 좌표·행정동 CSV
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15048265	2026-12-22	성공	버스노선별 정류장 20260630 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007619194&fileDetailSn=1	2026-12-22	성공	노선별 정류장 CSV
+https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15048264	2026-12-22	성공	정류장별 이용승객 20260731 파일정보
+https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007793392&fileDetailSn=1	2026-12-22	성공	정류장별 승하차 CSV(카드·현금만)
+https://www.incheon.go.kr/IC040312/1517594	2026-12-22	성공	대정로 구간·유래(2002 인천시사)
+https://dorojuso.kr/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C/%EB%B6%80%ED%8F%89%EA%B5%AC/%EB%B6%80%ED%8F%894%EB%8F%99?page=15	2026-12-22	실패(호스트 차단, WebSearch 요약만)	대정로 28이 부평4동 목록에 있음
+https://nominatim.openstreetmap.org/search	2026-12-22	실패(호스트 차단)	지오코딩
+https://photon.komoot.io/api/	2026-12-22	실패(curl 403 프록시)	지오코딩
+https://dapi.kakao.com/	2026-12-22	실패(curl 403 프록시)	지오코딩
+https://api.vworld.kr/	2026-12-22	실패(curl 403 프록시)	지오코딩
+https://www.eais.go.kr/	2026-12-22	실패(curl 403 프록시)	세움터
+https://m.land.naver.com/	2026-12-22	실패(curl 403 프록시)	부동산
+https://ddocdoc.com/search/hospital	2026-12-22	실패(호스트 차단)	같은 건물 의원 정보
+https://en.wikipedia.org/wiki/Bupyeong_Market_station	2026-12-22	실패(호스트 차단)	역 좌표
+https://www.kgnews.co.kr/news/article.html?no=679261	2026-12-22	실패(호스트 차단, 검색 요약만)	부평구 유동인구 빅데이터(60대 1위 부평1동)
+https://smartcity.go.kr/2021/12/01/부평구-정책수립과-상권분석-모두-활용-가능한-유동/	2026-12-22	실패(호스트 차단, 검색 요약만)	SKT 2019~2020 유동인구 분석
+https://news.ifm.kr/news/articleView.html?idxno=473192	2026-12-22	실패(호스트 차단, 검색 요약만)	부평역 상권 60대 이상 25~32%
+http://www.dmilbo.com/news/articleView.html?idxno=359819	2026-12-22	실패(호스트 차단)	부평구 유동인구 분석 2019~2022
+https://www.dailypharm.com/user/news/340347	2026-12-22	실패(호스트 차단, 검색 요약만)	부평구청 상권 의원·약국, 약국 60세 이상 비중
+https://www.dailypharm.com/user/news/9601	2026-12-22	실패(검색 요약만)	부평역 500m 의원 70·약국 48, 60세 이상 비중
+https://www.heraldk.com/article/2026051016095060210	2026-12-22	실패(미열람, 검색 요약만)	서울 지하철 경로 무임 평균 15.1%
+https://www.data.go.kr/data/15130539/fileData.do	2026-12-22	실패(미열람, 검색 요약만)	행안부 생활인구(인구감소지역 대상)
