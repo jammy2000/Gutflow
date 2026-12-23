@@ -1,0 +1,64 @@
+https://www.e-gen.or.kr/egen/search_hospital.do	2026-12-23	실패(curl 인증서 체인 오류, Playwright 502; WebFetch는 JS 없어 목록 못 봄)	E-Gen 병·의원 찾기
+https://www.data.go.kr/tcs/dss/selectDataSetList.do?keyword=병의원 진료시간	2026-12-23	실패(curl 연결 끊김 8회)	data.go.kr 검색
+https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=병의원 진료시간	2026-12-23	성공(WebFetch)	파일데이터 11건, 전국 진료시간 파일 없음
+https://www.data.go.kr/data/15175776/fileData.do	2026-12-23	성공(WebFetch)	파주시 병의원 진료시간 파일(타 지역, 형식 참고)
+https://apis.data.go.kr/	2026-12-23	실패(ws_closed_mid_exchange)	공공데이터 API
+https://place.map.kakao.com/main/v/8114428	2026-12-23	실패(프록시 403, 허용 안 된 호스트)	카카오맵 장소 JSON
+https://m.place.naver.com/	2026-12-23	실패(프록시 403)	네이버 플레이스
+https://www.goodoc.co.kr/hospitals/47485	2026-12-23	실패(프록시 403·WebFetch ENOTFOUND)	굿닥 직접 열람
+https://www.modoodoc.com/hospital/32730/	2026-12-23	실패(프록시 403·WebFetch ENOTFOUND)	모두닥 직접 열람
+https://my-doctor.io/dept-hub/내과/야간진료/인천-부평구	2026-12-23	실패(WebFetch ENOTFOUND)	나만의닥터 부평구 야간 내과
+http://ahnhealthcare.co.kr/Module/Intro/GuideView.asp	2026-12-23	실패(WebFetch ENOTFOUND); 검색 요약만	안정경내과 진료시간
+http://www.bpmc.kr/Module/Intro/GuideView.asp	2026-12-23	실패(WebFetch ENOTFOUND)	부평내과 진료시간
+http://www.openim.co.kr/Module/CMS/CMS.asp?Srno=14224	2026-12-23	실패(WebFetch ENOTFOUND)	부평열린내과
+http://dreamim.co.kr/03	2026-12-23	실패(WebFetch ENOTFOUND); 검색 요약만	서울드림내과 진료안내
+https://public.wisekey.com/crt/tsrsasecureca3.cer	2026-12-23	실패(프록시 403)	E-Gen 중간 인증서
+https://www.modoodoc.com/hospital/76669/	2026-12-23	검색 요약	로로와내과 08-18, 토 08-13
+https://www.goodoc.co.kr/hospitals/30198	2026-12-23	검색 요약	인천성모내과
+https://ddocdoc.com/hospital/57171f13e207df2709f1df81	2026-12-23	검색 요약	인천성모내과 토 09-12:30
+https://doctornow.co.kr/hospitals/C317AB	2026-12-23	검색 요약	인천성모내과 09:30-17:30
+https://www.modoodoc.com/hospital/77269/	2026-12-23	검색 요약	부평탑내과 08-19
+https://www.goodoc.co.kr/hospitals/88870	2026-12-23	검색 요약	부평탑내과
+https://www.modoodoc.com/hospital/32377/	2026-12-23	검색 요약	김인호내과
+https://www.modoodoc.com/hospital/32812/	2026-12-23	검색 요약	서울드림내과 토 09-13
+http://dreamim.co.kr/Notice/?bmode=view&idx=8117012	2026-12-23	검색 요약	서울드림내과 옛 공지 토 09-14
+https://www.modoodoc.com/hospital/67759/	2026-12-23	검색 요약	서울든든내과 08:30-20
+https://www.goodoc.co.kr/hospitals/24030	2026-12-23	검색 요약	자애내과(주소 부흥로 281-1)
+https://www.modoodoc.com/hospital/32717/	2026-12-23	검색 요약	부평내과 공휴 09-12
+https://www.goodoc.co.kr/hospitals/72145	2026-12-23	검색 요약	부평내과
+https://www.modoodoc.com/hospital/33069/	2026-12-23	검색 요약(시간 없음)	연세내과
+https://www.modoodoc.com/hospital/80542/	2026-12-23	검색 요약	연세코아내과
+https://www.modoodoc.com/hospital/32664/	2026-12-23	검색 요약	박상현내과
+https://www.goodoc.co.kr/hospitals/31862	2026-12-23	검색 요약	박상현내과
+https://www.modoodoc.com/hospital/32403/	2026-12-23	검색 요약	나은내과
+https://preti.or.kr/place/place-335779490705a880bf057241/	2026-12-23	검색 요약	나은내과 주소·전화
+https://www.goodoc.co.kr/hospitals/73958	2026-12-23	검색 요약	함춘내과
+https://www.modoodoc.com/hospital/32733/	2026-12-23	검색 요약	부평열린내과
+https://goodoc.co.kr/hospitals/56628	2026-12-23	검색 요약	부평열린내과
+https://www.modoodoc.com/hospital/32722/	2026-12-23	검색 요약	부평봄내과
+https://www.goodoc.co.kr/hospitals/28963	2026-12-23	검색 요약	부평봄내과 야간 태그
+https://www.modoodoc.com/hospital/33223/	2026-12-23	검색 요약	우리내과(청천) 09-19, 공휴 10-14
+https://www.goodoc.co.kr/hospitals/45865	2026-12-23	검색 요약	참조은내과
+https://www.modoodoc.com/hospital/33755/	2026-12-23	검색 요약(시간 없음)	호내과
+https://www.goodoc.co.kr/hospitals/29329	2026-12-23	검색 요약	소망내과
+https://www.modoodoc.com/hospital/72908/	2026-12-23	검색 요약	서울퍼스트내과
+https://www.goodoc.co.kr/hospitals/78582	2026-12-23	검색 요약	서울퍼스트내과
+https://www.goodoc.co.kr/hospitals/13498	2026-12-23	검색 요약	부평연세내과 야간 태그
+https://ddocdoc.com/hospital/57171f11e207df2709f12a57	2026-12-23	검색 요약	부평연세내과(똑닥)
+https://www.modoodoc.com/hospital/75246/	2026-12-23	검색 요약	삼성베스트내과
+https://www.modoodoc.com/hospital/33777/	2026-12-23	검색 요약	휴의원 10-19
+https://www.goodoc.co.kr/hospitals/18537	2026-12-23	검색 요약	휴의원 태그
+https://www.goodoc.co.kr/hospitals/94514	2026-12-23	검색 요약	서울바른마디365의원
+https://www.modoodoc.com/hospital/32452/	2026-12-23	검색 요약	다남메디의원 일·공휴 09-13
+https://www.goodoc.co.kr/hospitals/71562	2026-12-23	검색 요약	다남메디의원
+https://my-doctor.io/dept-hub/피부과/일요일진료/인천-부평구	2026-12-23	검색 요약	삼성의원 일 08:30-15
+https://koreasisailbo.com/2521858	2026-12-23	검색 요약	다나은365 달빛어린이병원(2027-01-01)
+https://jeonmae.co.kr/news/articleView.html?idxno=1325639	2026-12-23	검색 요약(제목)	다나은365 달빛어린이병원
+https://www.goodoc.co.kr/hospitals/34841	2026-12-23	검색 요약	미소가득한의원
+https://www.modoodoc.com/hospital/77999/	2026-12-23	검색 요약	뱅뱅이비인후과
+https://www.goodoc.co.kr/hospitals/69918	2026-12-23	검색 요약	우리소아청소년과(와이디타워)
+https://www.modoodoc.com/hospital/32631/	2026-12-23	검색 요약	영앤필의원
+https://www.goodoc.co.kr/hospitals/88869	2026-12-23	검색 요약	부평아이들소아청소년과
+https://www.goodoc.co.kr/hospitals/54511	2026-12-23	검색 요약	원더이비인후과
+https://www.yugacrew.com/incheon/bupyeonggu/hospital/448	2026-12-23	검색 요약	원더이비인후과 요일별
+https://my-doctor.io/dept-hub/내과/수도권-부평역	2026-12-23	검색 요약	안정경·함춘 야간 목록
